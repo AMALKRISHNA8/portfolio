@@ -1,15 +1,17 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import styles from './Navbar.module.css';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [isDark, setIsDark] = useState(true);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
+      setIsScrolled(scrollTop > 20);
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight > 0) {
@@ -17,96 +19,91 @@ export default function Navbar() {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    // Apply theme to <html> element
-    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-  }, [isDark]);
-
   const closeMenu = () => setIsOpen(false);
-
-  const toggleTheme = () => {
-    setIsDark(!isDark);
-  };
 
   return (
     <>
       <div
-        id="scroll-progress"
+        className={styles.scrollProgress}
         style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
       />
-      <nav id="navbar" className="glass-nav">
-        <div className="nav-inner">
-          <a href="#hero" className="nav-logo" onClick={closeMenu}>
-            <div className="logo-shield">
-              <i className="fas fa-user-shield"></i>
-            </div>
-            <div className="logo-text">
-              Amal Krishna<span className="dot"> AK</span>
-              <span className="logo-sub">CyberSec & Dev</span>
-            </div>
+      <nav
+        className={`${styles.navbar} ${isScrolled ? styles.navbarScrolled : ''}`}
+        aria-label="Primary navigation"
+      >
+        <div className={styles.navInner}>
+          <a href="#hero" className={styles.brand} onClick={closeMenu}>
+            <span className={styles.brandMark}>AK</span>
+            <span className={styles.brandName}>Amal Krishna A.K.</span>
           </a>
 
-          <ul className={`nav-links ${isOpen ? 'open' : ''}`} id="nav-links">
+          <ul
+            className={`${styles.navLinks} ${isOpen ? styles.navLinksOpen : ''}`}
+          >
             <li>
-              <a href="#about" className="nav-link" onClick={closeMenu}>
-                <i className="fas fa-user"></i> About
+              <a href="#about" className={styles.navLink} onClick={closeMenu}>
+                About
               </a>
             </li>
             <li>
-              <a href="#skills" className="nav-link" onClick={closeMenu}>
-                <i className="fas fa-microchip"></i> Skills
+              <a href="#skills" className={styles.navLink} onClick={closeMenu}>
+                Skills
               </a>
             </li>
             <li>
-              <a href="#projects" className="nav-link" onClick={closeMenu}>
-                <i className="fas fa-folder-open"></i> Projects
+              <a href="#projects" className={styles.navLink} onClick={closeMenu}>
+                Projects
               </a>
             </li>
             <li>
-              <a href="https://github.com/amalkrishna8" className="nav-link" onClick={closeMenu} target="_blank" rel="noopener noreferrer">
-                <i className="fab fa-github"></i> GitHub
-              </a>
-            </li>
-            <li>
-              <a href="#contact" className="nav-cta" onClick={closeMenu}>
-                <i className="fas fa-paper-plane"></i> Contact Me
+              <a href="#contact" className={styles.navLink} onClick={closeMenu}>
+                Contact
               </a>
             </li>
           </ul>
 
-          <div className="nav-right-controls">
-            {/* Theme Toggle */}
-            <button
-              className="theme-toggle"
-              onClick={toggleTheme}
-              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          <div className={styles.navActions}>
+            <a
+              href="https://github.com/amalkrishna8"
+              className={styles.iconLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
             >
-              <i className={isDark ? 'fas fa-sun' : 'fas fa-moon'}></i>
-            </button>
+              <i className="fab fa-github" />
+            </a>
+            <a
+              href="https://linkedin.com"
+              className={styles.iconLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <i className="fab fa-linkedin-in" />
+            </a>
+            <a href="#contact" className={styles.ctaLink}>
+              Hire Me
+            </a>
 
-            {/* Hamburger */}
-            <div
-              className="hamburger"
-              id="hamburger"
-              aria-label="Toggle menu"
-              role="button"
-              tabIndex={0}
-              onClick={() => setIsOpen(!isOpen)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  setIsOpen(!isOpen);
-                }
-              }}
+            <button
+              type="button"
+              className={`${styles.hamburger} ${isOpen ? styles.hamburgerOpen : ''}`}
+              aria-label="Toggle navigation menu"
+              aria-expanded={isOpen}
+              onClick={() => setIsOpen((prev) => !prev)}
             >
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
+              <span />
+              <span />
+              <span />
+            </button>
           </div>
         </div>
       </nav>
