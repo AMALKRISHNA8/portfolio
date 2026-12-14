@@ -1,0 +1,159 @@
+.timeline {
+  position: relative;
+  list-style: none;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 0 0 34px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 229, 255, 0.55),
+    rgba(236, 227, 206, 0.14) 60%,
+    transparent
+  );
+}
+
+.item {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.item:last-child {
+  margin-bottom: 0;
+}
+
+.marker {
+  position: absolute;
+  left: -34px;
+  top: 22px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.6rem;
+  color: #00e5ff;
+  background: #0d0d11;
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  box-shadow: 0 0 0 4px rgba(8, 8, 10, 1), 0 0 16px rgba(0, 229, 255, 0.25);
+}
+
+.card {
+  background: var(--bg-card, rgba(18, 18, 22, 0.7));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 24px 26px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover {
+  border-color: rgba(0, 229, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.period {
+  font-family: monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #00e5ff;
+}
+
+.type {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a39e93;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.role {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: #f7f3e9;
+  margin: 0 0 4px;
+  line-height: 1.35;
+}
+
+.place {
+  font-size: 0.88rem;
+  color: #c0beba;
+  margin: 0 0 12px;
+}
+
+.text {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #a39e93;
+  margin: 0 0 16px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tags li {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: #d8d8de;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 4px 9px;
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    padding-left: 26px;
+  }
+
+  .timeline::before {
+    left: 8px;
+  }
+
+  .marker {
+    left: -26px;
+    width: 19px;
+    height: 19px;
+    font-size: 0.5rem;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .role {
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:hover {
+    transition: none;
+    transform: none;
+  }
+}

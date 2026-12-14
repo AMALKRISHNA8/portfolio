@@ -1,15 +1,36 @@
-'use client';
+const REPOS = [
+  {
+    name: 'spend-wise-',
+    lang: 'TypeScript',
+    desc: 'Full-stack personal finance app. React, FastAPI and SQLite.',
+    url: 'https://github.com/AMALKRISHNA8/spend-wise-',
+  },
+  {
+    name: 'Secureops-project',
+    lang: 'Python',
+    desc: 'Security event monitoring platform with a rule-based detection engine.',
+    url: 'https://github.com/AMALKRISHNA8/Secureops-project',
+  },
+  {
+    name: 'security-port-scanner',
+    lang: 'Python',
+    desc: 'Network assessment engine with a Next.js results dashboard.',
+    url: 'https://github.com/AMALKRISHNA8/security-port-scanner',
+  },
+  {
+    name: 'AttendTrack',
+    lang: 'TypeScript',
+    desc: 'Attendance tracking web app built with React and Vite.',
+    url: 'https://github.com/AMALKRISHNA8/AttendTrack',
+  },
+];
 
-import { useMemo } from 'react';
+const LANG_COLOR: Record<string, string> = {
+  TypeScript: '#3178c6',
+  Python: '#3776ab',
+};
 
 export default function GithubSection() {
-  const tiles = useMemo(() => {
-    return Array.from({ length: 48 }, (_, i) => {
-      const rand = (i * 7 + 13) % 4;
-      return rand > 0 ? `lvl-${rand}` : '';
-    });
-  }, []);
-
   return (
     <section id="github" className="section-padding">
       <div className="container">
@@ -17,51 +38,55 @@ export default function GithubSection() {
           <div className="github-callout-grid">
             <div className="github-text-side">
               <span className="section-tag">
-                <i className="fab fa-github"></i> GitHub Activity
+                <i className="fab fa-github"></i> GitHub
               </span>
               <h2 className="callout-title">
-                Ongoing Code <span className="glow-text">Contributions</span>
+                Code I Keep <span className="glow-text">Public</span>
               </h2>
               <p className="callout-desc">
-                Regularly pushing security tools, post-quantum experiments, and backend scripts. Check out my repositories and contribution history on GitHub.
+                Four public repositories, each with a README that lists the setup
+                steps. Open one to read the source, or visit my profile for the full
+                list of work.
               </p>
               <a
-                href="https://github.com/amalkrishna8"
+                href="https://github.com/AMALKRISHNA8"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary float-btn"
               >
-                <i className="fab fa-github"></i> Visit GitHub Profile{' '}
-                <i className="fas fa-external-link-alt"></i>
+                <i className="fab fa-github" aria-hidden="true"></i> Visit GitHub
+                Profile <i className="fas fa-external-link-alt" aria-hidden="true"></i>
               </a>
             </div>
 
-            {/* Cyber Terminal Commit Matrix Graphic */}
-            <div className="github-terminal-side">
-              <div className="terminal-header">
-                <span className="dot-red"></span>
-                <span className="dot-yellow"></span>
-                <span className="dot-green"></span>
-                <span className="term-title">amalkrishna_contributions.sh</span>
-              </div>
-              <div className="terminal-matrix" id="terminal-matrix">
-                {tiles.map((lvlClass, idx) => (
-                  <div
-                    key={idx}
-                    className={`matrix-tile ${lvlClass}`}
-                  />
-                ))}
-              </div>
-              <div className="terminal-legend">
-                <span>Less</span>
-                <div className="legend-dots">
-                  <span className="ld ld-0"></span>
-                  <span className="ld ld-1"></span>
-                  <span className="ld ld-2"></span>
-                  <span className="ld ld-3"></span>
-                </div>
-                <span>More</span>
-              </div>
+            <div className="github-repo-list">
+              {REPOS.map((repo) => (
+                <a
+                  key={repo.name}
+                  href={repo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="github-repo-card"
+                >
+                  <div className="github-repo-top">
+                    <i className="fas fa-book-bookmark" aria-hidden="true"></i>
+                    <span className="github-repo-name">{repo.name}</span>
+                    <i
+                      className="fas fa-arrow-up-right-from-square"
+                      aria-hidden="true"
+                    ></i>
+                  </div>
+                  <p className="github-repo-desc">{repo.desc}</p>
+                  <span className="github-repo-lang">
+                    <span
+                      className="github-lang-dot"
+                      style={{ background: LANG_COLOR[repo.lang] ?? '#00e5ff' }}
+                      aria-hidden="true"
+                    />
+                    {repo.lang}
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
         </div>
