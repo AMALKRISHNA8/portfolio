@@ -1,98 +1,124 @@
+const FACTS = [
+  { label: 'Degree', value: 'B.Tech CSE (Cyber Security)' },
+  { label: 'College', value: 'SJCET Palai, KTU' },
+  { label: 'Graduation', value: '2027' },
+  { label: 'CGPA', value: '7.06' },
+  { label: 'Location', value: 'Kerala, India' },
+  { label: 'Status', value: 'Open to entry-level roles' },
+];
+
 export default function AboutSection() {
   return (
     <section id="about" className="section-padding">
       <div className="container">
         <div className="section-header text-center">
           <span className="section-tag">
-            <i className="fas fa-user-graduate"></i> Academic & Drive
+            <i className="fas fa-user-graduate"></i> About Me
           </span>
           <h2 className="section-title">
-            Securing Digital Horizons with <span className="glow-text">Passion & Code</span>
+            Software Builder with a <span className="glow-text">Security Focus</span>
           </h2>
         </div>
 
         <div className="about-grid">
-          {/* Main Bio Card */}
           <div className="glass-card about-main-card float-slow">
             <div className="card-header-icon">
-              <i className="fas fa-graduation-cap"></i>
+              <i className="fas fa-graduation-cap" aria-hidden="true"></i>
             </div>
-            <h3>Education & Background</h3>
+            <h3>Background</h3>
             <p className="institution-sub">
-              KTU 2019 Scheme • St. Joseph&apos;s College of Engineering and Technology, Palai
+              Final-year B.Tech CSE (Cyber Security) student, SJCET Palai
             </p>
 
             <div className="bio-text">
               <p>
-                I am a final-year <strong>B.Tech Computer Science and Engineering</strong> student with a specialized focus in <strong>Cyber Security</strong> at <strong>St. Joseph&apos;s College of Engineering and Technology, Palai</strong>, Kottayam, Kerala (KTU 2019 Scheme).
+                I am a final-year <strong>B.Tech Computer Science and Engineering</strong>{' '}
+                student with a specialisation in <strong>Cyber Security</strong> at{' '}
+                <strong>
+                  St. Joseph&apos;s College of Engineering and Technology, Palai
+                </strong>{' '}
+                under KTU. I graduate in <strong>2027</strong>.
               </p>
               <p>
-                My academic and personal journey spans from classical software development to post-quantum cryptography, network security analysis, and secure web applications. I am deeply driven to become <strong>job-ready through hands-on project engineering</strong> and open-source contributions.
+                I learn by building. My work runs from full-stack web applications
+                with React, TypeScript and FastAPI, to Python security tools for log
+                analysis, network assessment and threat detection. I also did a
+                cybersecurity internship at a Cyber Crime Police Station in Kerala,
+                where I saw how real cases are handled.
+              </p>
+              <p>
+                I am now looking for an entry-level software or security role where I
+                can keep learning from a strong team and ship work that people use.
               </p>
             </div>
 
             <div className="about-stats-grid">
-              <div className="stat-box">
-                <span className="sb-label">Degree</span>
-                <span className="sb-val">B.Tech CSE (Cyber Security)</span>
-              </div>
-              <div className="stat-box">
-                <span className="sb-label">College</span>
-                <span className="sb-val">SJCET Palai</span>
-              </div>
-              <div className="stat-box">
-                <span className="sb-label">Location</span>
-                <span className="sb-val">Kottayam, Kerala 🇮🇳</span>
-              </div>
-              <div className="stat-box">
-                <span className="sb-label">Status</span>
-                <span className="sb-val status-green">● Open for Roles</span>
-              </div>
+              {FACTS.map((fact) => (
+                <div className="stat-box" key={fact.label}>
+                  <span className="sb-label">{fact.label}</span>
+                  <span
+                    className={`sb-val ${
+                      fact.label === 'Status' ? 'status-green' : ''
+                    }`}
+                  >
+                    {fact.value}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Personal Interests Card */}
           <div className="glass-card about-interests-card float-reverse">
             <div className="card-header-icon purple-icon">
-              <i className="fas fa-heart"></i>
+              <i className="fas fa-compass" aria-hidden="true"></i>
             </div>
-            <h3>Interests & Pursuits</h3>
-            <p className="institution-sub">What drives my growth outside academics</p>
+            <h3>How I Work</h3>
+            <p className="institution-sub">Habits I bring to a team</p>
 
             <div className="interests-list">
               <div className="interest-item float-fast">
-                <span className="i-emoji">⚽</span>
+                <span className="i-emoji">🧪</span>
                 <div>
-                  <strong className="i-title">Football</strong>
-                  <span className="i-desc">Team strategy, physical endurance, and active sports</span>
+                  <strong className="i-title">Build to learn</strong>
+                  <span className="i-desc">
+                    I turn each topic into a small working project
+                  </span>
                 </div>
               </div>
               <div className="interest-item float-medium delay-1">
-                <span className="i-emoji">🛡️</span>
+                <span className="i-emoji">📝</span>
                 <div>
-                  <strong className="i-title">Cybersecurity</strong>
-                  <span className="i-desc">CTF challenges, digital forensics, and network defense</span>
+                  <strong className="i-title">Document the work</strong>
+                  <span className="i-desc">
+                    Clear README files, setup steps and API notes
+                  </span>
                 </div>
               </div>
               <div className="interest-item float-slow delay-2">
-                <span className="i-emoji">💻</span>
+                <span className="i-emoji">🧪</span>
                 <div>
-                  <strong className="i-title">Programming</strong>
-                  <span className="i-desc">Python, SQL, Node.js, and clean backend architecture</span>
+                  <strong className="i-title">Test the core</strong>
+                  <span className="i-desc">
+                    Pytest suites cover the API paths that matter
+                  </span>
                 </div>
               </div>
               <div className="interest-item float-medium delay-3">
-                <span className="i-emoji">🤖</span>
+                <span className="i-emoji">⚽</span>
                 <div>
-                  <strong className="i-title">AI Tools</strong>
-                  <span className="i-desc">Accelerating workflows with modern AI platforms</span>
+                  <strong className="i-title">Play football</strong>
+                  <span className="i-desc">
+                    Team sport keeps me steady under pressure
+                  </span>
                 </div>
               </div>
               <div className="interest-item float-fast delay-4">
-                <span className="i-emoji">🌐</span>
+                <span className="i-emoji">🛡️</span>
                 <div>
-                  <strong className="i-title">Open-Source & GitHub</strong>
-                  <span className="i-desc">Sharing code repositories and learning with global devs</span>
+                  <strong className="i-title">Practice security</strong>
+                  <span className="i-desc">
+                    CTF challenges, forensics labs and network defence
+                  </span>
                 </div>
               </div>
             </div>

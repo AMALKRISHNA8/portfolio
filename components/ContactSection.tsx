@@ -2,69 +2,37 @@
 
 import { useState, FormEvent } from 'react';
 
+const EMAIL = 'amalkrishnacr8@gmail.com';
+const LINKEDIN = 'https://linkedin.com/in/amal-krishna-a-k';
+const GITHUB = 'https://github.com/AMALKRISHNA8';
+
 export default function ContactSection() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [showToast, setShowToast] = useState(false);
-  const [toastMessage, setToastMessage] = useState('');
-  const [toastType, setToastType] = useState<'success' | 'error'>('success');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  // ⚠️ REPLACE THIS with your real Web3Forms access key
-  // Get your free key at: https://web3forms.com
-  const WEB3FORMS_ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE';
-
-  const handleSubmit = async (e: FormEvent) => {
+  /**
+   * No form service key is set, so the form builds a mail draft.
+   * This keeps the contact path working with no backend.
+   */
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    const subject = `Portfolio contact from ${name}`;
+    const body = `${message}\n\n— ${name}\n${email}`;
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+  };
 
+  const copyEmail = async () => {
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          name: name,
-          email: email,
-          message: message,
-          subject: `Portfolio Contact: Message from ${name}`,
-          from_name: 'Portfolio Contact Form',
-        }),
-      });
-
-      const result = await response.json();
-
-      if (result.success) {
-        setToastType('success');
-        setToastMessage(
-          'Signal Transmitted! Thank you for reaching out, Amal will reply soon.'
-        );
-        setName('');
-        setEmail('');
-        setMessage('');
-      } else {
-        setToastType('error');
-        setToastMessage(
-          'Transmission failed! Please try again or email directly.'
-        );
-      }
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      setToastType('error');
-      setToastMessage(
-        'Connection lost! Please try again or email directly.'
-      );
+      setCopied(false);
     }
-
-    setIsSubmitting(false);
-    setShowToast(true);
-
-    setTimeout(() => {
-      setShowToast(false);
-    }, 5000);
   };
 
   return (
@@ -72,82 +40,90 @@ export default function ContactSection() {
       <div className="container">
         <div className="section-header text-center">
           <span className="section-tag">
-            <i className="fas fa-paper-plane"></i> Get In Touch
+            <i className="fas fa-paper-plane"></i> Contact
           </span>
           <h2 className="section-title">
-            Send a Signal Across <span className="glow-text">Space</span>
+            Let Us <span className="glow-text">Talk</span>
           </h2>
           <p className="section-subtitle">
-            Open for software roles, security research, or project collaborations
+            Open to entry-level software and security roles, and to project work
           </p>
         </div>
 
         <div className="contact-grid">
-          {/* Left: Floating Contact Cards */}
           <div className="glass-card contact-info-card float-slow">
             <h3>Amal Krishna A.K</h3>
             <p className="c-sub">
-              B.Tech CSE (Cyber Security) Student • SJCET Palai
+              B.Tech CSE (Cyber Security) student, SJCET Palai · Kerala, India
             </p>
 
             <div className="contact-links-list">
-              <a
-                href="mailto:amalkrishnaak62@gmail.com"
-                className="c-link-box"
-              >
+              <a href={`mailto:${EMAIL}`} className="c-link-box">
                 <div className="c-icon">
-                  <i className="fas fa-envelope"></i>
+                  <i className="fas fa-envelope" aria-hidden="true"></i>
                 </div>
                 <div>
                   <div className="c-label">Email</div>
-                  <div className="c-val">amalkrishnaak62@gmail.com</div>
+                  <div className="c-val">{EMAIL}</div>
                 </div>
               </a>
 
               <a
-                href="https://linkedin.com"
+                href={LINKEDIN}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="c-link-box"
               >
                 <div className="c-icon blue-icon">
-                  <i className="fab fa-linkedin-in"></i>
+                  <i className="fab fa-linkedin-in" aria-hidden="true"></i>
                 </div>
                 <div>
                   <div className="c-label">LinkedIn</div>
-                  <div className="c-val">linkedin.com/in/amalkrishna</div>
+                  <div className="c-val">linkedin.com/in/amal-krishna-a-k</div>
                 </div>
               </a>
 
               <a
-                href="https://github.com/amalkrishna8"
+                href={GITHUB}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="c-link-box"
               >
                 <div className="c-icon purple-icon">
-                  <i className="fab fa-github"></i>
+                  <i className="fab fa-github" aria-hidden="true"></i>
                 </div>
                 <div>
                   <div className="c-label">GitHub</div>
-                  <div className="c-val">github.com/amalkrishna8</div>
+                  <div className="c-val">github.com/AMALKRISHNA8</div>
                 </div>
               </a>
             </div>
+
+            <button type="button" className="btn-outline-cream" onClick={copyEmail}>
+              <i className={copied ? 'fas fa-check' : 'fas fa-copy'} aria-hidden="true"></i>{' '}
+              {copied ? 'Email copied' : 'Copy email address'}
+            </button>
+            <p className="contact-copy-note" role="status">
+              {copied ? 'The address is on your clipboard.' : ''}
+            </p>
           </div>
 
-          {/* Right: Contact Form */}
           <div className="glass-card contact-form-card float-reverse">
-            <h3>Transmit a Message</h3>
+            <h3>Send a Message</h3>
+            <p className="c-sub">
+              This form opens a mail draft on your device. No data is stored here.
+            </p>
 
-            <form id="contact-form" onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit}>
               <div className="form-group">
                 <label htmlFor="name">Your Name</label>
                 <input
                   type="text"
                   id="name"
+                  name="name"
                   required
-                  placeholder="e.g. Alex Mercer"
+                  autoComplete="name"
+                  placeholder="Your full name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
@@ -158,8 +134,10 @@ export default function ContactSection() {
                 <input
                   type="email"
                   id="email"
+                  name="email"
                   required
-                  placeholder="e.g. alex@example.com"
+                  autoComplete="email"
+                  placeholder="you@company.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
@@ -169,45 +147,20 @@ export default function ContactSection() {
                 <label htmlFor="message">Message</label>
                 <textarea
                   id="message"
+                  name="message"
                   rows={5}
                   required
-                  placeholder="Share your message or opportunity details..."
+                  placeholder="Role, project or question. A few lines is enough."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                 ></textarea>
               </div>
 
-              <button
-                type="submit"
-                className="btn-cream form-submit-btn"
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? (
-                  <>
-                    <i className="fas fa-spinner fa-spin"></i> Transmitting...
-                  </>
-                ) : (
-                  <>
-                    <i className="fas fa-paper-plane"></i> Send Message
-                  </>
-                )}
+              <button type="submit" className="btn-cream form-submit-btn">
+                <i className="fas fa-paper-plane" aria-hidden="true"></i> Open Mail
+                Draft
               </button>
             </form>
-
-            <div
-              className={`form-toast ${showToast ? '' : 'hidden'} ${
-                toastType === 'error' ? 'form-toast-error' : ''
-              }`}
-            >
-              <i
-                className={
-                  toastType === 'success'
-                    ? 'fas fa-circle-check'
-                    : 'fas fa-circle-exclamation'
-                }
-              ></i>{' '}
-              {toastMessage}
-            </div>
           </div>
         </div>
       </div>

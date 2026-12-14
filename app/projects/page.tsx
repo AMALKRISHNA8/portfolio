@@ -49,31 +49,15 @@ export default function ProjectsPage() {
   // Get unique badge types for filtering
   const categories = [
     { key: 'all', label: 'All Projects', icon: 'fas fa-layer-group' },
-    { key: 'featured', label: 'Featured', icon: 'fas fa-star' },
+    { key: 'fullstack', label: 'Full-Stack', icon: 'fas fa-layer-group' },
     { key: 'security', label: 'Security', icon: 'fas fa-shield-alt' },
     { key: 'tools', label: 'Tools', icon: 'fas fa-wrench' },
-    { key: 'events', label: 'Events & Other', icon: 'fas fa-calendar' },
+    { key: 'web', label: 'Web', icon: 'fas fa-globe' },
   ];
 
   const filteredProjects = projects.filter((p) => {
     if (filter === 'all') return true;
-    if (filter === 'featured') return p.featured;
-    if (filter === 'security')
-      return (
-        p.badgeClass.includes('pqc') ||
-        p.badgeClass.includes('web') ||
-        p.badgeClass.includes('network') ||
-        p.badgeClass.includes('ethical') ||
-        p.badgeClass.includes('malware')
-      );
-    if (filter === 'tools')
-      return (
-        p.badgeClass.includes('repo') ||
-        p.badgeClass.includes('crypto') ||
-        p.badgeClass.includes('site')
-      );
-    if (filter === 'events') return p.badgeClass.includes('event');
-    return true;
+    return p.category === filter;
   });
 
   const floatClasses = ['float-slow', 'float-medium', 'float-fast'];
@@ -103,8 +87,8 @@ export default function ProjectsPage() {
                   All <span className="glow-text">Projects & Systems</span>
                 </h1>
                 <p className="projects-page-subtitle">
-                  Explore all {projects.length} artifacts from my cybersecurity
-                  & development journey
+                  {projects.length} projects. Open any card to read the details and
+                  the source.
                 </p>
               </div>
             </div>
@@ -272,6 +256,16 @@ export default function ProjectsPage() {
                 >
                   <i className="fab fa-github"></i> View Repository
                 </a>
+                {selectedProject.live && (
+                  <a
+                    href={selectedProject.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-cream"
+                  >
+                    <i className="fas fa-arrow-up-right-from-square"></i> Live Site
+                  </a>
+                )}
                 <button
                   className="btn-outline-cream"
                   onClick={() => setSelectedProject(null)}
