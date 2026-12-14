@@ -32,7 +32,6 @@ export default function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
   const [bootStep, setBootStep] = useState(0);
   const [bootDone, setBootDone] = useState(false);
-  const [resumeNotice, setResumeNotice] = useState(false);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia(
@@ -67,8 +66,6 @@ export default function HeroSection() {
 
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, []);
-
-  const handleResumeClick = () => setResumeNotice(true);
 
   return (
     <section id="hero" className={styles.hero}>
@@ -109,7 +106,7 @@ export default function HeroSection() {
           <div className={styles.metaRow}>
             <span className={styles.statusPill}>
               <span className={styles.statusDot} aria-hidden="true" />
-              Open to Entry-Level Opportunities
+              Open to Entry-Level Roles · Graduating 2027
             </span>
             <span className={styles.locationTag}>
               <i className="fas fa-location-dot" aria-hidden="true" />
@@ -118,7 +115,7 @@ export default function HeroSection() {
           </div>
 
           <p className={styles.nameEyebrow}>
-            Portfolio / 2026 — Cyber Security &amp; Software
+            Amal Krishna A.K — Cyber Security &amp; Software Developer
           </p>
 
           <h1 className={styles.headline}>
@@ -129,34 +126,29 @@ export default function HeroSection() {
           </h1>
 
           <p className={styles.description}>
-            I&apos;m a Computer Science and Engineering student specializing in
-            Cyber Security, interested in building practical software solutions
-            and exploring digital security.
+            Final-year B.Tech CSE (Cyber Security) student at SJCET Palai. I build
+            full-stack web applications and Python security tools, and I am looking
+            for my first software or security role.
           </p>
 
           <div className={styles.actions}>
             <a href="#projects" className={styles.primaryBtn}>
               Explore My Work <i className="fas fa-arrow-right" aria-hidden="true" />
             </a>
-            <button
-              type="button"
+            <a
+              href="https://github.com/AMALKRISHNA8/Resume"
+              target="_blank"
+              rel="noopener noreferrer"
               className={styles.secondaryBtn}
-              onClick={handleResumeClick}
             >
-              <i className="fas fa-download" aria-hidden="true" /> Download Resume
-            </button>
+              <i className="fas fa-file-lines" aria-hidden="true" /> View Resume
+              Source
+            </a>
           </div>
-
-          {resumeNotice && (
-            <p className={styles.resumeNotice} role="status">
-              Resume PDF is not uploaded yet — please reach out via the Contact
-              section for a copy.
-            </p>
-          )}
 
           <div className={styles.socials}>
             <a
-              href="https://github.com/amalkrishna8"
+              href="https://github.com/AMALKRISHNA8"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.socialLink}
@@ -165,7 +157,7 @@ export default function HeroSection() {
             </a>
             <span className={styles.socialDivider} aria-hidden="true" />
             <a
-              href="https://linkedin.com"
+              href="https://linkedin.com/in/amal-krishna-a-k"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.socialLink}
