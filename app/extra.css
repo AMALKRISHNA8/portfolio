@@ -1,0 +1,211 @@
+/* Additions for the upgraded sections. Kept in one file so globals.css
+   stays untouched and existing styles keep working. */
+
+/* ===== Skip link ===== */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 3000;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #00e5ff;
+  color: #08080a;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ===== Visible focus for keyboard users ===== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 3px;
+}
+
+/* ===== Buttons used by the upgraded sections ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 229, 255, 0.55);
+  background: rgba(0, 229, 255, 0.09);
+  color: #00e5ff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.btn-primary:hover {
+  background: #00e5ff;
+  color: #08080a;
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-primary .fa-external-link-alt {
+  font-size: 0.7rem;
+}
+
+/* ===== GitHub repo list ===== */
+.github-callout-grid {
+  align-items: start;
+}
+
+.github-repo-list {
+  display: grid;
+  gap: 12px;
+}
+
+.github-repo-card {
+  display: block;
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+  text-decoration: none;
+  transition: border-color 0.25s ease, transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.github-repo-card:hover {
+  border-color: rgba(0, 229, 255, 0.45);
+  background: rgba(0, 229, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.github-repo-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 6px;
+  color: #00e5ff;
+  font-size: 0.78rem;
+}
+
+.github-repo-name {
+  color: #f7f3e9;
+  font-family: monospace;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.github-repo-top .fa-arrow-up-right-from-square {
+  font-size: 0.66rem;
+  color: #787672;
+}
+
+.github-repo-card:hover .fa-arrow-up-right-from-square {
+  color: #00e5ff;
+}
+
+.github-repo-desc {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #a39e93;
+}
+
+.github-repo-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: #c0beba;
+}
+
+.github-lang-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ===== Contact extras ===== */
+.contact-copy-note {
+  margin: 8px 0 0;
+  min-height: 18px;
+  font-size: 0.76rem;
+  color: #00e5ff;
+}
+
+.contact-info-card .btn-outline-cream {
+  margin-top: 18px;
+  width: 100%;
+  justify-content: center;
+}
+
+/* ===== Footer social links ===== */
+.footer-social-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  justify-content: flex-end;
+}
+
+.footer-social-links a {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a39e93;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-social-links a:hover {
+  color: #00e5ff;
+  border-color: rgba(0, 229, 255, 0.45);
+}
+
+@media (max-width: 720px) {
+  .footer-social-links {
+    justify-content: flex-start;
+  }
+}
+
+/* ===== Project card meta ===== */
+.proj-status {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a39e93;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .github-repo-card,
+  .github-repo-card:hover {
+    transition: none;
+    transform: none;
+  }
+
+  .skip-link {
+    transition: none;
+  }
+}

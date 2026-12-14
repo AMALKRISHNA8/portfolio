@@ -5,6 +5,7 @@ import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
 import SkillsSection from '@/components/SkillsSection';
 import ProjectsSection from '@/components/ProjectsSection';
+import TimelineSection from '@/components/TimelineSection';
 import GithubSection from '@/components/GithubSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
@@ -12,7 +13,7 @@ import ScrollReveal from '@/components/ScrollReveal';
 
 export default function Home() {
   return (
-    <main>
+    <main id="main">
       <StarfieldCanvas />
       <DragonCursor />
       <Navbar />
@@ -28,6 +29,10 @@ export default function Home() {
 
       <ScrollReveal animation="zoom-in" duration={0.9}>
         <ProjectsSection />
+      </ScrollReveal>
+
+      <ScrollReveal animation="fade-up" duration={0.85}>
+        <TimelineSection />
       </ScrollReveal>
 
       <ScrollReveal animation="flip-up" duration={1}>
