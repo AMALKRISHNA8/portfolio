@@ -34,6 +34,7 @@ export default function DragonCursor() {
     speed: 0,
     isMouseDown: false,
     initialized: false,
+    lastMove: 0,
   });
 
   useEffect(() => {
@@ -89,6 +90,7 @@ export default function DragonCursor() {
     const handleMouseMove = (e: MouseEvent) => {
       state.mouse.targetX = e.clientX;
       state.mouse.targetY = e.clientY;
+      state.lastMove = performance.now();
     };
 
     const handleMouseDown = () => {
@@ -130,6 +132,16 @@ export default function DragonCursor() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       if (!isEnabled) {
+        animationFrameId = requestAnimationFrame(render);
+        return;
+      }
+
+      /* Fade the cursor out when the pointer rests, so it never sits on top of
+         text while someone reads. */
+      const idleFor = performance.now() - state.lastMove;
+      const idleAlpha =
+        idleFor < 500 ? 1 : Math.max(0, 1 - (idleFor - 500) / 450);
+      if (idleAlpha <= 0.01) {
         animationFrameId = requestAnimationFrame(render);
         return;
       }
@@ -218,6 +230,7 @@ export default function DragonCursor() {
 
       // DRAW DRAGON
       ctx.save();
+      ctx.globalAlpha = idleAlpha;
 
       // 1. Draw Body Segments from Tail to Head
       for (let i = state.segments.length - 1; i >= 0; i--) {
@@ -228,6 +241,7 @@ export default function DragonCursor() {
         ctx.save();
         ctx.translate(seg.x, seg.y);
         ctx.rotate(seg.angle);
+        ctx.scale(0.58, 0.58);
 
         // Draw Spinal Dorsal Spikes
         if (i > 0 && i < state.segments.length - 1) {
@@ -301,6 +315,7 @@ export default function DragonCursor() {
         ctx.save();
         ctx.translate(headSeg.x, headSeg.y);
         ctx.rotate(headSeg.angle);
+        ctx.scale(0.58, 0.58);
 
         // Horns
         ctx.fillStyle = '#d4af37';

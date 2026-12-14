@@ -1,3 +1,5 @@
+export type ProjectCategory = 'fullstack' | 'security' | 'tools' | 'web';
+
 export interface Project {
   id: string;
   title: string;
@@ -7,200 +9,157 @@ export interface Project {
   iconClass: string;
   badge: string;
   badgeClass: string;
+  category: ProjectCategory;
   tags: string[];
   github: string;
+  live?: string;
   featured: boolean;
+  status: string;
   highlights: string[];
 }
 
+/**
+ * Every entry below was checked against the real repository source.
+ * No live demo link is added unless the project is actually reachable.
+ */
 const projects: Project[] = [
   {
-    id: 'pqc-system',
-    title: 'Post-Quantum Secure Communication System',
+    id: 'spendwise',
+    title: 'SpendWise — Personal Finance App',
     description:
-      'A secure communication system combining CRYSTALS-Kyber (post-quantum key encapsulation mechanism) with AES-256-GCM symmetric encryption for quantum-resistant data protection.',
+      'Full-stack finance tracker. A React and TypeScript front end reads a FastAPI and SQLite back end. Every balance, chart and report is computed from stored records.',
     longDescription:
-      'This research project implements a hybrid cryptographic system designed to withstand attacks from both classical and quantum computers. The system uses CRYSTALS-Kyber for key encapsulation — a lattice-based algorithm selected by NIST for post-quantum standardization — combined with AES-256-GCM for authenticated symmetric encryption. Messages are encrypted using a session key derived from the Kyber KEM, ensuring forward secrecy and quantum resistance.',
-    icon: 'fas fa-key',
-    iconClass: '',
-    badge: 'Post-Quantum Research',
-    badgeClass: 'badge-pqc',
-    tags: ['#Python', '#CRYSTALS-Kyber', '#AES-256-GCM', '#PQC'],
-    github: 'https://github.com/amalkrishna8',
-    featured: true,
-    highlights: [
-      'NIST-approved CRYSTALS-Kyber KEM implementation',
-      'AES-256-GCM authenticated encryption',
-      'Hybrid classical + quantum-resistant architecture',
-      'Forward secrecy via ephemeral session keys',
-    ],
-  },
-  {
-    id: 'cybersec-basics',
-    title: 'Cybersecurity Basics Repository',
-    description:
-      'Curated collection of Python-based cybersecurity fundamentals, network analysis scripts, hashing utilities, and security automation snippets.',
-    longDescription:
-      'A comprehensive educational repository containing over 30 Python scripts covering fundamental cybersecurity concepts. Includes network packet analysis tools using Scapy, password hashing demonstrations with bcrypt and Argon2, port scanning utilities, basic firewall rule generators, and SSL/TLS certificate analyzers. Designed as a learning resource for cybersecurity students.',
-    icon: 'fas fa-terminal',
+      'SpendWise is a full-stack personal finance application. The front end uses React 19, TypeScript, Vite, Tailwind CSS and Recharts. The back end uses Python, FastAPI, Pydantic and SQLAlchemy with a SQLite database. Transactions, monthly category budgets and reports live in the database, so the dashboard is not built on mock data. The API has endpoints for transactions, income, expenses, budgets, dashboard summary and date-range reports, plus a Pytest suite that tests them through HTTPX TestClient.',
+    icon: 'fas fa-wallet',
     iconClass: 'emerald-icon',
-    badge: 'GitHub Collection',
-    badgeClass: 'badge-repo',
-    tags: ['#Python', '#Networking', '#Security Fundamentals', '#OpenSource'],
-    github: 'https://github.com/amalkrishna8',
-    featured: true,
-    highlights: [
-      '30+ Python security scripts',
-      'Network packet analysis with Scapy',
-      'Password hashing (bcrypt, Argon2)',
-      'Port scanning & SSL/TLS analysis',
-    ],
-  },
-  {
-    id: 'cybersec-mini',
-    title: 'Cybersecurity Mini-Project',
-    description:
-      'Local web application with secure login & registration system built to demonstrate authentication best practices, password hashing, and input sanitization.',
-    longDescription:
-      'A full-stack web application demonstrating secure authentication patterns. Features include bcrypt password hashing, parameterized SQL queries to prevent injection attacks, CSRF token validation, rate limiting on login attempts, secure session management with HTTP-only cookies, and comprehensive input sanitization. Built as a reference implementation for web security best practices.',
-    icon: 'fas fa-user-lock',
-    iconClass: 'purple-icon',
-    badge: 'Web App Security',
+    badge: 'Full-Stack',
     badgeClass: 'badge-web',
-    tags: ['#Node.js', '#SQL', '#Authentication', '#Web Security'],
-    github: 'https://github.com/amalkrishna8',
+    category: 'fullstack',
+    tags: ['React', 'TypeScript', 'FastAPI', 'SQLAlchemy', 'SQLite', 'Recharts'],
+    github: 'https://github.com/AMALKRISHNA8/spend-wise-',
     featured: true,
+    status: 'Working application',
     highlights: [
-      'Bcrypt password hashing',
-      'SQL injection prevention',
-      'CSRF protection & rate limiting',
-      'Secure session management',
+      'Transaction create, edit, delete, search, filter and sort',
+      'Monthly category budgets with 80% warnings and over-100% alerts',
+      'Dashboard totals and charts computed from SQLite records',
+      'Pytest API tests through FastAPI TestClient',
     ],
   },
   {
-    id: 'red-vs-blue',
-    title: 'RED vs BLUE – Cyber Battle 2025',
+    id: 'secureops',
+    title: 'SecureOps — Security Event Platform',
     description:
-      'Coordinated and helped run a flagship tech-fest cybersecurity attack/defense competition; managed CTF challenge flags, scoring environment, and battle logistics.',
+      'Security monitoring platform. Events arrive through a FastAPI API, a rule engine scores them, and alerts move from open to resolved on a React dashboard.',
     longDescription:
-      'Led the organization of a large-scale cybersecurity competition at SJCET Tech Fest featuring Red Team vs Blue Team attack/defense scenarios. Responsibilities included designing CTF challenges across web exploitation, reverse engineering, cryptography, and forensics categories. Built the scoring infrastructure, managed flag validation systems, and coordinated logistics for 50+ participants across multiple rounds.',
-    icon: 'fas fa-trophy',
-    iconClass: 'amber-icon',
-    badge: 'Event Lead',
-    badgeClass: 'badge-event',
-    tags: ['#CTF', '#AttackAndDefense', '#EventCoordination', '#SJCET'],
-    github: 'https://github.com/amalkrishna8',
-    featured: false,
+      'SecureOps collects security events, analyses them with a rule-based detection engine and raises alerts. The back end uses Python, FastAPI, SQLAlchemy, Pydantic and JWT authentication with bcrypt password hashing and analyst and admin roles. The front end uses React 18, TypeScript, Vite, Tailwind CSS and Recharts. Five detection rules cover multiple failed logins, suspicious port activity, privilege escalation, suspicious authentication and malware indicators, with LOW to CRITICAL severity. The repository ships Docker and Docker Compose files, API docs and a Pytest suite. The README states the project is under active development.',
+    icon: 'fas fa-shield-halved',
+    iconClass: '',
+    badge: 'Security Platform',
+    badgeClass: 'badge-network',
+    category: 'security',
+    tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'SQLAlchemy', 'Docker'],
+    github: 'https://github.com/AMALKRISHNA8/Secureops-project',
+    featured: true,
+    status: 'Active development',
     highlights: [
-      'CTF challenge design across 4 categories',
-      'Scoring infrastructure & flag validation',
-      '50+ participants managed',
-      'Red Team / Blue Team scenarios',
+      'Five modular detection rules with LOW to CRITICAL severity',
+      'Alert workflow: open, investigating, resolved',
+      'JWT sign-in with analyst and admin roles',
+      'Docker Compose setup and Pytest suite',
+    ],
+  },
+  {
+    id: 'network-assessment',
+    title: 'Network Security Assessment Platform',
+    description:
+      'Python assessment tool with a Next.js results dashboard. Scans ports, identifies services and versions, checks findings and writes a report.',
+    longDescription:
+      'This project pairs a Python assessment engine with a Next.js and TypeScript dashboard. The Python side separates the work into modules for scanning, service detection, version detection, vulnerability checking, assessment, evidence capture and report generation. It also exposes the engine through a small API, and the repository includes a sample generated security assessment report. Port scanning and service detection are limited to hosts you own or have written permission to test.',
+    icon: 'fas fa-network-wired',
+    iconClass: 'cyan-icon',
+    badge: 'Network Security',
+    badgeClass: 'badge-tools',
+    category: 'security',
+    tags: ['Python', 'Next.js', 'TypeScript', 'Port Scanning', 'Reporting'],
+    github: 'https://github.com/AMALKRISHNA8/security-port-scanner',
+    featured: true,
+    status: 'Working tool',
+    highlights: [
+      'Modular scan, service and version detection',
+      'Vulnerability checks with severity grouping',
+      'Evidence capture and text report output',
+      'Next.js dashboard for scan results',
+    ],
+  },
+  {
+    id: 'attendtrack',
+    title: 'AttendTrack — Attendance Manager',
+    description:
+      'Attendance tracker for classes and small teams. React and TypeScript keep all records in the browser, so it runs with no server.',
+    longDescription:
+      'AttendTrack is a client-side attendance application built with React, TypeScript and Vite. A user creates lists, adds people and marks each person present or absent by date. The app stores records in browser storage, shows attendance history and calculates statistics per list. It needs no database or back end, which makes it quick to open and use on a laptop or phone.',
+    icon: 'fas fa-clipboard-user',
+    iconClass: 'purple-icon',
+    badge: 'Web App',
+    badgeClass: 'badge-web',
+    category: 'fullstack',
+    tags: ['React', 'TypeScript', 'Vite', 'Local Storage'],
+    github: 'https://github.com/AMALKRISHNA8/AttendTrack',
+    featured: false,
+    status: 'Working application',
+    highlights: [
+      'Multiple attendance lists with add, edit and delete',
+      'Present or absent marking by date',
+      'Attendance history and per-list statistics',
+      'All records kept in browser storage',
+    ],
+  },
+  {
+    id: 'login-analyzer',
+    title: 'Login Attempt Analyzer',
+    description:
+      'Command-line Python tool. Reads a CSV log of login events and flags IP addresses that pass a failed-login threshold.',
+    longDescription:
+      'Login Attempt Analyzer is a small Python command-line tool for reading authentication logs. It expects a CSV file with timestamp, event, username and IP columns, checks that the columns exist, then counts FAILED_LOGIN events per IP address. It prints the total number of failures, a ranked list per address, and an alert on every address that reaches the threshold. The threshold is set with a command-line flag and defaults to three.',
+    icon: 'fas fa-user-shield',
+    iconClass: 'amber-icon',
+    badge: 'Python Tool',
+    badgeClass: 'badge-tools',
+    category: 'tools',
+    tags: ['Python', 'CSV', 'Command Line', 'Log Analysis'],
+    github: 'https://github.com/AMALKRISHNA8/login-attempt-analyzer',
+    featured: false,
+    status: 'Working tool',
+    highlights: [
+      'Groups failed login events by IP address',
+      'Configurable alert threshold, default three',
+      'Validates the CSV columns before it runs',
+      'Clear command-line error messages',
     ],
   },
   {
     id: 'portfolio-site',
     title: 'Portfolio Website',
     description:
-      'Personal portfolio website built with zero-gravity space aesthetics, canvas starfield background, mouse-parallax drift, and floating project cards.',
+      'This site. Next.js 14 and TypeScript with server components, a dark theme, responsive layout and reduced-motion support.',
     longDescription:
-      'A meticulously crafted portfolio website featuring a space-themed editorial design. Built with Next.js, React, and TypeScript, it includes a dynamic HTML5 Canvas starfield background, smooth scroll animations, glassmorphism card effects, floating zero-gravity project cards, and a custom dragon cursor animation. Fully responsive with dark/light theme switching.',
+      'My portfolio is built with Next.js 14, React 18 and TypeScript. It uses server components for the sections, plain CSS Modules for layout and a small set of client components for the navigation, scroll reveal and contact form. The hero has a short boot sequence that is skipped when the visitor prefers reduced motion or has already seen it in the same session. The project cards are generated from one typed data file, so content changes happen in one place.',
     icon: 'fas fa-globe',
-    iconClass: 'cyan-icon',
-    badge: 'Personal Portfolio',
-    badgeClass: 'badge-site',
-    tags: ['#Next.js', '#React', '#TypeScript', '#Canvas'],
-    github: 'https://github.com/amalkrishna8',
-    featured: false,
-    highlights: [
-      'HTML5 Canvas starfield animation',
-      'Glassmorphism & zero-gravity effects',
-      'Dark/Light theme switching',
-      'Custom dragon cursor animation',
-    ],
-  },
-  {
-    id: 'network-scanner',
-    title: 'Advanced Network Scanner',
-    description:
-      'A multi-threaded network reconnaissance tool with service detection, OS fingerprinting, and vulnerability assessment capabilities.',
-    longDescription:
-      'An advanced network scanning tool built in Python that performs comprehensive network reconnaissance. Features include multi-threaded port scanning for speed, service version detection using banner grabbing, basic OS fingerprinting via TCP/IP stack analysis, and integration with CVE databases for known vulnerability identification. Outputs detailed reports in JSON and HTML formats.',
-    icon: 'fas fa-network-wired',
-    iconClass: 'teal-icon',
-    badge: 'Network Security',
-    badgeClass: 'badge-network',
-    tags: ['#Python', '#Scapy', '#Threading', '#CVE'],
-    github: 'https://github.com/amalkrishna8',
-    featured: false,
-    highlights: [
-      'Multi-threaded port scanning',
-      'Service version detection',
-      'OS fingerprinting via TCP/IP analysis',
-      'CVE database integration',
-    ],
-  },
-  {
-    id: 'password-manager',
-    title: 'Encrypted Password Vault',
-    description:
-      'A locally-hosted password manager with AES-256 encryption, master key derivation using Argon2, and a CLI-based interface for secure credential management.',
-    longDescription:
-      'A command-line password management tool that stores credentials in an AES-256 encrypted local vault. Uses Argon2id for master password key derivation with configurable memory and iteration parameters. Features include password generation with customizable complexity rules, clipboard integration with auto-clear, encrypted backup/restore, and import/export in standard formats.',
-    icon: 'fas fa-lock',
-    iconClass: 'rose-icon',
-    badge: 'Cryptography Tool',
-    badgeClass: 'badge-crypto',
-    tags: ['#Python', '#AES-256', '#Argon2', '#CLI'],
-    github: 'https://github.com/amalkrishna8',
-    featured: false,
-    highlights: [
-      'AES-256 encrypted vault storage',
-      'Argon2id key derivation',
-      'Auto-clear clipboard security',
-      'Encrypted backup & restore',
-    ],
-  },
-  {
-    id: 'malware-analyzer',
-    title: 'Static Malware Analysis Toolkit',
-    description:
-      'A Python-based toolkit for static analysis of PE files, extracting metadata, suspicious strings, imported APIs, and entropy analysis for malware detection.',
-    longDescription:
-      'A comprehensive static malware analysis toolkit that examines Portable Executable (PE) files without execution. Extracts PE headers, sections, and imported DLLs/APIs to identify suspicious behavior patterns. Performs entropy analysis to detect packed or encrypted sections, extracts embedded strings for IOC identification, and generates YARA rules for signature-based detection.',
-    icon: 'fas fa-bug',
-    iconClass: 'red-icon',
-    badge: 'Malware Analysis',
-    badgeClass: 'badge-malware',
-    tags: ['#Python', '#PE Analysis', '#YARA', '#Forensics'],
-    github: 'https://github.com/amalkrishna8',
-    featured: false,
-    highlights: [
-      'PE header & section analysis',
-      'Entropy-based packing detection',
-      'IOC string extraction',
-      'YARA rule generation',
-    ],
-  },
-  {
-    id: 'wifi-deauth',
-    title: 'WiFi Security Auditor',
-    description:
-      'An ethical WiFi security testing tool for deauthentication attacks, handshake capture, and WPA/WPA2 vulnerability assessment in controlled environments.',
-    longDescription:
-      'An ethical hacking tool designed for authorized WiFi security assessments. Implements deauthentication frame injection for testing network resilience, WPA/WPA2 handshake capture and analysis, and dictionary/brute-force attack simulations. Includes a monitoring mode interface, channel hopping, and detailed logging. Built for educational purposes and authorized penetration testing only.',
-    icon: 'fas fa-wifi',
     iconClass: 'blue-icon',
-    badge: 'Ethical Hacking',
-    badgeClass: 'badge-ethical',
-    tags: ['#Python', '#Scapy', '#WiFi Security', '#Pentesting'],
-    github: 'https://github.com/amalkrishna8',
+    badge: 'Personal Site',
+    badgeClass: 'badge-site',
+    category: 'web',
+    tags: ['Next.js', 'React', 'TypeScript', 'CSS Modules'],
+    github: 'https://github.com/AMALKRISHNA8/portfolio',
+    live: 'https://amalkrishnaak.vercel.app',
     featured: false,
+    status: 'Live',
     highlights: [
-      'Deauth frame injection testing',
-      'WPA/WPA2 handshake capture',
-      'Dictionary attack simulation',
-      'Channel hopping & monitoring',
+      'Typed project data file drives every card',
+      'Hero boot sequence with reduced-motion fallback',
+      'Responsive from small phones to wide desktop',
+      'Deployed on Vercel',
     ],
   },
 ];
