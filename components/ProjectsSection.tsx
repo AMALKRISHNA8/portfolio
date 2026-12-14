@@ -9,13 +9,14 @@ export default function ProjectsSection() {
       <div className="container">
         <div className="section-header text-center">
           <span className="section-tag">
-            <i className="fas fa-rocket"></i> Zero-G Artifacts
+            <i className="fas fa-rocket"></i> Selected Work
           </span>
           <h2 className="section-title">
-            Featured <span className="glow-text">Projects & Systems</span>
+            Featured <span className="glow-text">Projects</span>
           </h2>
           <p className="section-subtitle">
-            Hover over cards to stabilize their orbit in space
+            Three projects with real back ends and real tests. Open a card for the
+            details and the source.
           </p>
         </div>
 
@@ -31,7 +32,7 @@ export default function ProjectsSection() {
             >
               <div className="project-top">
                 <div className={`project-icon-box ${project.iconClass}`}>
-                  <i className={project.icon}></i>
+                  <i className={project.icon} aria-hidden="true"></i>
                 </div>
                 <span className={`proj-badge ${project.badgeClass}`}>
                   {project.badge}
@@ -40,27 +41,31 @@ export default function ProjectsSection() {
               <h3 className="proj-title">{project.title}</h3>
               <p className="proj-desc">{project.description}</p>
               <div className="proj-tags">
-                {project.tags.map((tag) => (
+                {project.tags.slice(0, 4).map((tag) => (
                   <span key={tag}>{tag}</span>
                 ))}
               </div>
               <div className="proj-footer">
                 <span className="proj-link">
-                  <i className="fas fa-arrow-right"></i> View Details
+                  <i className="fas fa-arrow-right" aria-hidden="true"></i> View
+                  Details
                 </span>
+                <span className="proj-status">{project.status}</span>
               </div>
             </Link>
           ))}
         </div>
 
-        {/* View All Projects CTA */}
         <div className="projects-cta-wrapper">
           <Link href="/projects" className="btn-view-all-projects">
             <span className="btn-view-all-text">
-              <i className="fas fa-th-large"></i> View All Projects
+              <i className="fas fa-th-large" aria-hidden="true"></i> View All Projects
             </span>
             <span className="btn-view-all-count">{projects.length} Projects</span>
-            <i className="fas fa-arrow-right btn-view-all-arrow"></i>
+            <i
+              className="fas fa-arrow-right btn-view-all-arrow"
+              aria-hidden="true"
+            ></i>
           </Link>
         </div>
       </div>

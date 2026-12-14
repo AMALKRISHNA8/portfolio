@@ -199,6 +199,17 @@
   transform: translateY(-6.5px) rotate(-45deg);
 }
 
+@media (max-width: 520px) {
+  .brandName {
+    display: none;
+  }
+
+  .navInner {
+    padding: 0 16px;
+    gap: 12px;
+  }
+}
+
 @media (max-width: 860px) {
   .navLinks {
     position: fixed;

@@ -62,6 +62,15 @@ export default function Navbar() {
               </a>
             </li>
             <li>
+              <a
+                href="#experience"
+                className={styles.navLink}
+                onClick={closeMenu}
+              >
+                Experience
+              </a>
+            </li>
+            <li>
               <a href="#contact" className={styles.navLink} onClick={closeMenu}>
                 Contact
               </a>
@@ -70,7 +79,7 @@ export default function Navbar() {
 
           <div className={styles.navActions}>
             <a
-              href="https://github.com/amalkrishna8"
+              href="https://github.com/AMALKRISHNA8"
               className={styles.iconLink}
               target="_blank"
               rel="noopener noreferrer"
@@ -80,7 +89,7 @@ export default function Navbar() {
               <i className="fab fa-github" />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://linkedin.com/in/amal-krishna-a-k"
               className={styles.iconLink}
               target="_blank"
               rel="noopener noreferrer"
