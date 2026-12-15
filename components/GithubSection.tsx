@@ -44,9 +44,9 @@ export default function GithubSection() {
                 Code I Keep <span className="glow-text">Public</span>
               </h2>
               <p className="callout-desc">
-                Four public repositories, each with a README that lists the setup
-                steps. Open one to read the source, or visit my profile for the full
-                list of work.
+                A selection of public repositories, each with a README that lists
+                the setup steps. Open one to read the source, or visit my profile
+                for the full list of work.
               </p>
               <a
                 href="https://github.com/AMALKRISHNA8"

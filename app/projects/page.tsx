@@ -88,7 +88,7 @@ export default function ProjectsPage() {
                 </h1>
                 <p className="projects-page-subtitle">
                   {projects.length} projects. Open any card to read the details and
-                  the source.
+                  the links.
                 </p>
               </div>
             </div>
@@ -248,14 +248,17 @@ export default function ProjectsPage() {
               </div>
 
               <div className="modal-footer">
-                <a
-                  href={selectedProject.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-cream"
-                >
-                  <i className="fab fa-github"></i> View Repository
-                </a>
+                {selectedProject.github && (
+                  <a
+                    href={selectedProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-cream"
+                  >
+                    <i className="fab fa-github"></i>{' '}
+                    {selectedProject.githubLabel ?? 'View Repository'}
+                  </a>
+                )}
                 {selectedProject.live && (
                   <a
                     href={selectedProject.live}
