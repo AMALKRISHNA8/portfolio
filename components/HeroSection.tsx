@@ -1,14 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, PointerEvent } from 'react';
 import styles from './HeroSection.module.css';
-
-const BOOT_LINES = [
-  'boot ak//portfolio',
-  'load profile: amal_krishna_ak',
-  'set focus: cyber_security',
-  'render view: ok',
-];
+import Magnetic from './Magnetic';
+import { onIntroFinished } from '@/lib/introState';
 
 const TICKER = [
   'Cyber Security',
@@ -28,80 +23,68 @@ const BLIPS = [
   { left: 56, top: 46, delay: '2.8s' },
 ];
 
+const FLOATERS = [
+  { label: 'Nmap', icon: 'fas fa-network-wired', left: '6%', top: '26%', delay: '0s' },
+  { label: 'Python', icon: 'fab fa-python', left: '84%', top: '70%', delay: '1.6s' },
+  { label: 'Wireshark', icon: 'fas fa-wave-square', left: '4%', top: '66%', delay: '2.8s' },
+  { label: 'FastAPI', icon: 'fas fa-bolt', left: '88%', top: '30%', delay: '0.9s' },
+];
+
 export default function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
-  const [bootStep, setBootStep] = useState(0);
-  const [bootDone, setBootDone] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
-    const alreadySeen = sessionStorage.getItem('ak-boot-seen') === '1';
 
-    if (reduceMotion || alreadySeen) {
-      setBootStep(BOOT_LINES.length - 1);
-      setBootDone(true);
+    if (reduceMotion) {
       setIsVisible(true);
       return;
     }
 
-    sessionStorage.setItem('ak-boot-seen', '1');
+    const stop = onIntroFinished(() => setIsVisible(true));
+    /* Safety net: show the hero even if the intro never reports back. */
+    const fallback = window.setTimeout(() => setIsVisible(true), 6000);
 
-    const timers: number[] = [];
-    BOOT_LINES.forEach((_, i) => {
-      timers.push(
-        window.setTimeout(() => setBootStep(i), 180 + i * 320)
-      );
-    });
-    timers.push(
-      window.setTimeout(() => setBootDone(true), 180 + BOOT_LINES.length * 320)
-    );
-    timers.push(
-      window.setTimeout(
-        () => setIsVisible(true),
-        180 + BOOT_LINES.length * 320 + 220
-      )
-    );
-
-    return () => timers.forEach((t) => window.clearTimeout(t));
+    return () => {
+      stop();
+      window.clearTimeout(fallback);
+    };
   }, []);
 
-  return (
-    <section id="hero" className={styles.hero}>
-      <div
-        className={`${styles.boot} ${bootDone ? styles.bootOut : ''}`}
-        aria-hidden="true"
-      >
-        <div className={styles.bootInner}>
-          <div className={styles.bootMark}>AK</div>
-          <div className={styles.bootLines}>
-            {BOOT_LINES.map((line, i) => (
-              <span
-                key={line}
-                className={`${styles.bootLine} ${
-                  i <= bootStep ? styles.bootLineOn : ''
-                }`}
-              >
-                <b>&gt;</b> {line}
-              </span>
-            ))}
-          </div>
-          <div className={styles.bootBar}>
-            <span
-              style={{
-                width: `${((bootStep + 1) / BOOT_LINES.length) * 100}%`,
-              }}
-            />
-          </div>
-        </div>
-      </div>
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    const el = heroRef.current;
+    if (!el || event.pointerType !== 'mouse') return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    el.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  };
 
+  return (
+    <section
+      id="hero"
+      className={styles.hero}
+      ref={heroRef}
+      onPointerMove={handlePointerMove}
+    >
+      <div className={styles.mouseGlow} aria-hidden="true" />
       <div className={styles.scanline} aria-hidden="true" />
 
-      <div
-        className={`${styles.container} ${isVisible ? styles.visible : ''}`}
-      >
+      <div className={styles.floaters} aria-hidden="true">
+        {FLOATERS.map((item) => (
+          <span
+            key={item.label}
+            className={styles.floater}
+            style={{ left: item.left, top: item.top, animationDelay: item.delay }}
+          >
+            <i className={item.icon} /> {item.label}
+          </span>
+        ))}
+      </div>
+
+      <div className={`${styles.container} ${isVisible ? styles.visible : ''}`}>
         <div className={styles.content}>
           <div className={styles.metaRow}>
             <span className={styles.statusPill}>
@@ -132,18 +115,22 @@ export default function HeroSection() {
           </p>
 
           <div className={styles.actions}>
-            <a href="#projects" className={styles.primaryBtn}>
-              Explore My Work <i className="fas fa-arrow-right" aria-hidden="true" />
-            </a>
-            <a
-              href="https://github.com/AMALKRISHNA8/Resume"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.secondaryBtn}
-            >
-              <i className="fas fa-file-lines" aria-hidden="true" /> View Resume
-              Source
-            </a>
+            <Magnetic>
+              <a href="#projects" className={styles.primaryBtn}>
+                Explore My Work <i className="fas fa-arrow-right" aria-hidden="true" />
+              </a>
+            </Magnetic>
+            <Magnetic strength={7}>
+              <a
+                href="https://github.com/AMALKRISHNA8/Resume"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.secondaryBtn}
+              >
+                <i className="fas fa-file-lines" aria-hidden="true" /> View Resume
+                Source
+              </a>
+            </Magnetic>
           </div>
 
           <div className={styles.socials}>
