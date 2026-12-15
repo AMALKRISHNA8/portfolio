@@ -11,7 +11,8 @@ export interface Project {
   badgeClass: string;
   category: ProjectCategory;
   tags: string[];
-  github: string;
+  github?: string;
+  githubLabel?: string;
   live?: string;
   featured: boolean;
   status: string;
@@ -160,6 +161,96 @@ const projects: Project[] = [
       'Hero boot sequence with reduced-motion fallback',
       'Responsive from small phones to wide desktop',
       'Deployed on Vercel',
+    ],
+  },
+  {
+    id: 'zeroauth',
+    title: 'ZeroAuth — Zero-Knowledge Proof Authentication',
+    description:
+      'Privacy-first login system. Users prove a credential, such as age or student status, with zk-SNARKs and share no personal data with the verifier.',
+    longDescription:
+      'ZeroAuth is a zero-knowledge proof authentication platform built as a KTU mini project in a team of four. A React Native and Expo wallet holds credentials and generates Groth16 zk-SNARK proofs with Circom circuits and snarkjs. Poseidon hashing binds credential attributes, and Ed25519 keys on the did:key standard give each wallet a decentralized identity. A Node.js and Express relay server keeps verification sessions in Supabase PostgreSQL with Row-Level Security. Verifier sites connect through QR codes and a JavaScript SDK, with SHA-256 proof replay protection and rate limiting. The repository holds the full project report.',
+    icon: 'fas fa-fingerprint',
+    iconClass: 'cyan-icon',
+    badge: 'Zero-Knowledge',
+    badgeClass: 'badge-network',
+    category: 'security',
+    tags: ['Circom', 'zk-SNARKs', 'React Native', 'Node.js', 'Supabase'],
+    github: 'https://github.com/AMALKRISHNA8/report',
+    githubLabel: 'View Project Report',
+    featured: false,
+    status: 'Mini project · Team of 4',
+    highlights: [
+      'Groth16 zk-SNARK proofs with Circom and snarkjs',
+      'React Native wallet with Ed25519 did:key identity',
+      'Relay server with Supabase RLS and session expiry',
+      'QR-based passwordless flow with replay protection',
+    ],
+  },
+  {
+    id: 'taskflow',
+    title: 'TaskFlow — Project Management Platform',
+    description:
+      'Full-stack team workspace. Projects, tasks, a drag-and-drop Kanban board, comments, roles and analytics all read and write to PostgreSQL.',
+    longDescription:
+      'TaskFlow is a full-stack project management platform. The front end uses React 18, TypeScript, Vite, Tailwind CSS, React Router and Recharts. The back end uses Node.js, Express, TypeScript, Zod, JWT and bcrypt. Data lives in PostgreSQL 17 through Prisma ORM. Users create workspaces, invite members as owner, admin or member, and manage projects and tasks with priorities, due dates and assignees. A persistent Kanban board saves each drop to the database. The app also has comments, an activity feed, a calendar, team and analytics views, plus a seed script with demo data. The repository is private.',
+    icon: 'fas fa-diagram-project',
+    iconClass: 'emerald-icon',
+    badge: 'Full-Stack',
+    badgeClass: 'badge-web',
+    category: 'fullstack',
+    tags: ['React', 'TypeScript', 'Express', 'PostgreSQL', 'Prisma', 'Tailwind CSS'],
+    featured: false,
+    status: 'Private repository',
+    highlights: [
+      'Workspaces with owner, admin and member roles',
+      'Drag-and-drop Kanban board saved to PostgreSQL',
+      'JWT auth with bcrypt password hashing',
+      'Dashboard, calendar, team, analytics and activity views',
+    ],
+  },
+  {
+    id: 'foodbridge',
+    title: 'FoodBridge — Surplus Food Redistribution',
+    description:
+      'Full-stack platform that connects food businesses with NGOs and community kitchens to share safe surplus food across Kerala.',
+    longDescription:
+      'FoodBridge links food donors such as restaurants, bakeries and supermarkets with receivers such as NGOs, orphanages and community kitchens. Donors post surplus food listings with category, quantity, pickup location on a Leaflet map and a safe-use deadline. Receivers browse listings and send requests, and donors approve or reject them. An expiry sweep marks expired food and sends notifications before the deadline. The front end uses React 18, TypeScript, Vite, Tailwind CSS and Leaflet. The back end uses Node.js, Express, Zod, JWT and bcrypt with a SQLite database on node:sqlite. Donor, receiver and admin roles each have their own dashboard. The repository is private.',
+    icon: 'fas fa-bowl-food',
+    iconClass: 'purple-icon',
+    badge: 'Full-Stack',
+    badgeClass: 'badge-web',
+    category: 'fullstack',
+    tags: ['React', 'TypeScript', 'Express', 'SQLite', 'Leaflet', 'Zod'],
+    featured: false,
+    status: 'Private repository',
+    highlights: [
+      'Donor, receiver and admin roles with separate dashboards',
+      'Listings with map location and safe-use deadlines',
+      'Request and approval flow with notifications',
+      'Expiry sweep warns owners before food expires',
+    ],
+  },
+  {
+    id: 'python-cybersecurity-basics',
+    title: 'Python Cybersecurity Basics',
+    description:
+      'Small Python exercises from my early security practice: a password strength checker and a SHA-256 file hash generator.',
+    longDescription:
+      'This repository collects beginner Python scripts written while learning practical security basics. password_checker.py asks for a password and scores it on length, uppercase letters, lowercase letters, digits and special characters. file_hash_generator.py reads a file in 4 KB chunks and prints its SHA-256 hash, which helps check file integrity. The code uses only the Python standard library, with the re and hashlib modules. The repository is private.',
+    icon: 'fab fa-python',
+    iconClass: 'amber-icon',
+    badge: 'Python Tool',
+    badgeClass: 'badge-tools',
+    category: 'tools',
+    tags: ['Python', 'SHA-256', 'Hashing', 'Regex'],
+    featured: false,
+    status: 'Private repository',
+    highlights: [
+      'Password strength checker script',
+      'SHA-256 file hash generator',
+      'Uses only the Python standard library',
+      'Reads files in 4 KB chunks',
     ],
   },
 ];
