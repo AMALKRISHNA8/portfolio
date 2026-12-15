@@ -14,77 +14,68 @@
   overflow: hidden;
 }
 
-/* ===== Boot intro overlay ===== */
-.boot {
-  position: fixed;
+/* ===== Pointer glow and floating tech chips ===== */
+.mouseGlow {
+  position: absolute;
   inset: 0;
-  z-index: 2000;
-  background: #08080a;
-  display: grid;
-  place-items: center;
-  transition: opacity 0.55s ease, visibility 0.55s ease;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 40%),
+    rgba(0, 229, 255, 0.12),
+    rgba(139, 92, 246, 0.06) 40%,
+    transparent 68%
+  );
+  transition: background 0.25s linear;
 }
 
-.bootOut {
-  opacity: 0;
-  visibility: hidden;
+.floaters {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: none;
 }
 
-.bootInner {
-  width: min(420px, 82vw);
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.bootMark {
-  font-family: var(--font-bebas), sans-serif;
-  font-size: 3.4rem;
-  letter-spacing: 0.18em;
-  color: #00e5ff;
-  text-shadow: 0 0 26px rgba(0, 229, 255, 0.45);
-}
-
-.bootLines {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.floater {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 12, 18, 0.55);
+  color: #b9bcc8;
   font-family: monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.05em;
-  min-height: 96px;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  animation: drift 9s ease-in-out infinite;
 }
 
-.bootLine {
-  color: rgba(255, 255, 255, 0.16);
-  transition: color 0.25s ease;
-}
-
-.bootLine b {
-  color: rgba(0, 229, 255, 0.35);
-}
-
-.bootLineOn {
-  color: #d8d8de;
-}
-
-.bootLineOn b {
+.floater i {
+  font-size: 0.7rem;
   color: #00e5ff;
 }
 
-.bootBar {
-  height: 2px;
-  width: 100%;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-12px);
+    opacity: 0.95;
+  }
 }
 
-.bootBar span {
-  display: block;
-  height: 100%;
-  background: #00e5ff;
-  box-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
-  transition: width 0.32s ease;
+@media (min-width: 1100px) {
+  .floaters {
+    display: block;
+  }
 }
 
 /* ===== CRT scanline ===== */
@@ -667,8 +658,13 @@
   .ring1,
   .blip,
   .statusDot,
-  .marqueeTrack {
+  .marqueeTrack,
+  .floater {
     animation: none;
+  }
+
+  .mouseGlow {
+    display: none;
   }
 
   .metaRow,
