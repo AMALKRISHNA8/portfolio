@@ -1,4 +1,5 @@
 import CountUp from './CountUp';
+import projects from './projectsData';
 
 const FACTS = [
   { label: 'Degree', value: 'B.Tech CSE (Cyber Security)' },
@@ -25,9 +26,9 @@ export default function AboutSection() {
         <div className="about-count-strip">
           <div className="about-count">
             <strong>
-              <CountUp value={6} />
+              <CountUp value={projects.length} />
             </strong>
-            <span>Public projects</span>
+            <span>Projects built</span>
           </div>
           <div className="about-count">
             <strong>
