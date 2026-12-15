@@ -1,3 +1,5 @@
+import CountUp from './CountUp';
+
 const FACTS = [
   { label: 'Degree', value: 'B.Tech CSE (Cyber Security)' },
   { label: 'College', value: 'SJCET Palai, KTU' },
@@ -18,6 +20,27 @@ export default function AboutSection() {
           <h2 className="section-title">
             Software Builder with a <span className="glow-text">Security Focus</span>
           </h2>
+        </div>
+
+        <div className="about-count-strip">
+          <div className="about-count">
+            <strong>
+              <CountUp value={6} />
+            </strong>
+            <span>Public projects</span>
+          </div>
+          <div className="about-count">
+            <strong>
+              <CountUp value={7.06} decimals={2} />
+            </strong>
+            <span>Current CGPA</span>
+          </div>
+          <div className="about-count">
+            <strong>
+              <CountUp value={1} />
+            </strong>
+            <span>Cyber security internship</span>
+          </div>
         </div>
 
         <div className="about-grid">

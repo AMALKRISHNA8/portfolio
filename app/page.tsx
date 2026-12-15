@@ -1,5 +1,8 @@
 import StarfieldCanvas from '@/components/StarfieldCanvas';
 import DragonCursor from '@/components/DragonCursor';
+import AmbientBackground from '@/components/AmbientBackground';
+import CinematicIntro from '@/components/CinematicIntro';
+import ScrollProgress from '@/components/ScrollProgress';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
@@ -14,8 +17,11 @@ import ScrollReveal from '@/components/ScrollReveal';
 export default function Home() {
   return (
     <main id="main">
+      <AmbientBackground />
       <StarfieldCanvas />
       <DragonCursor />
+      <CinematicIntro />
+      <ScrollProgress />
       <Navbar />
       <HeroSection />
 

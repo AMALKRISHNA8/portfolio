@@ -21,6 +21,50 @@
   );
 }
 
+@keyframes markerGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(8, 8, 10, 1), 0 0 16px rgba(0, 229, 255, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(8, 8, 10, 1), 0 0 24px rgba(0, 229, 255, 0.55);
+  }
+}
+
+/* Slow light pulse down the rail */
+.timeline::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  width: 1px;
+  height: 46%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 229, 255, 0.9),
+    transparent
+  );
+  animation: railPulse 5s ease-in-out infinite;
+}
+
+@keyframes railPulse {
+  0% {
+    transform: translateY(-40%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(180%);
+    opacity: 0;
+  }
+}
+
 .item {
   position: relative;
   margin-bottom: 28px;
@@ -32,6 +76,7 @@
 
 .marker {
   position: absolute;
+  animation: markerGlow 4s ease-in-out infinite;
   left: -34px;
   top: 22px;
   width: 23px;
@@ -155,5 +200,10 @@
   .card:hover {
     transition: none;
     transform: none;
+  }
+
+  .timeline::after,
+  .marker {
+    animation: none;
   }
 }

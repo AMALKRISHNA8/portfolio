@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import projects from './projectsData';
+import TiltCard from './TiltCard';
 
 export default function ProjectsSection() {
   const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
@@ -22,9 +23,10 @@ export default function ProjectsSection() {
 
         <div className="projects-zero-g-grid">
           {featuredProjects.map((project, index) => (
+            <TiltCard key={project.id} className="project-tilt">
             <Link
-              key={project.id}
               href={`/projects#${project.id}`}
+              prefetch={false}
               className={`glass-card project-zero-g-card float-${
                 index === 0 ? 'slow' : index === 1 ? 'medium' : 'fast'
               }${index > 0 ? ` delay-${index}` : ''} project-clickable`}
@@ -53,6 +55,7 @@ export default function ProjectsSection() {
                 <span className="proj-status">{project.status}</span>
               </div>
             </Link>
+            </TiltCard>
           ))}
         </div>
 
