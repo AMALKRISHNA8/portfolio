@@ -152,6 +152,40 @@
   }
 }
 
+/* ===== Ticker edges and hover pause ===== */
+.tickerFade::before,
+.tickerFade::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tickerFade::before {
+  left: 0;
+  background: linear-gradient(90deg, #08080a 10%, transparent);
+}
+
+.tickerFade::after {
+  right: 0;
+  background: linear-gradient(270deg, #08080a 10%, transparent);
+}
+
+.tickerFade:hover .tickerTrack {
+  animation-play-state: paused;
+}
+
+.tickerItem:nth-child(7n + 1) {
+  color: rgba(0, 229, 255, 0.8);
+}
+
+.tickerItem:nth-child(7n + 3) {
+  color: rgba(167, 139, 250, 0.85);
+}
+
 /* ===== Radar orbit and core pulse ===== */
 .orbit {
   position: absolute;

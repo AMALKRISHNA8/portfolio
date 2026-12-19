@@ -236,10 +236,10 @@ export default function HeroSection() {
         <span>Scroll to explore</span>
       </a>
 
-      <div className={styles.marquee} aria-hidden="true">
-        <div className={styles.marqueeTrack}>
+      <div className={`${styles.marquee} ${fx.tickerFade}`} aria-hidden="true">
+        <div className={`${styles.marqueeTrack} ${fx.tickerTrack}`}>
           {[...TICKER, ...TICKER].map((word, i) => (
-            <span key={`${word}-${i}`} className={styles.marqueeItem}>
+            <span key={`${word}-${i}`} className={`${styles.marqueeItem} ${fx.tickerItem}`}>
               {word}
               <i className="fas fa-asterisk" aria-hidden="true" />
             </span>
