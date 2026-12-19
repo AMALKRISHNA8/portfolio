@@ -61,6 +61,17 @@ export default function HeroSection() {
     const rect = el.getBoundingClientRect();
     el.style.setProperty('--mx', `${event.clientX - rect.left}px`);
     el.style.setProperty('--my', `${event.clientY - rect.top}px`);
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    el.style.setProperty('--px', px.toFixed(3));
+    el.style.setProperty('--py', py.toFixed(3));
+  };
+
+  const handlePointerLeave = () => {
+    const el = heroRef.current;
+    if (!el) return;
+    el.style.setProperty('--px', '0');
+    el.style.setProperty('--py', '0');
   };
 
   return (
@@ -69,6 +80,7 @@ export default function HeroSection() {
       className={styles.hero}
       ref={heroRef}
       onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
     >
       <div className={fx.aurora} aria-hidden="true" />
       <div className={styles.mouseGlow} aria-hidden="true" />
@@ -78,7 +90,7 @@ export default function HeroSection() {
         {FLOATERS.map((item) => (
           <span
             key={item.label}
-            className={styles.floater}
+            className={`${styles.floater} ${fx.parallaxChip}`}
             style={{ left: item.left, top: item.top, animationDelay: item.delay }}
           >
             <i className={item.icon} /> {item.label}
@@ -157,7 +169,7 @@ export default function HeroSection() {
         </div>
 
         <div className={styles.visualStage} aria-hidden="true">
-          <div className={styles.radar}>
+          <div className={`${styles.radar} ${fx.radarParallax}`}>
             <span className={`${styles.ring} ${styles.ring1}`} />
             <span className={`${styles.ring} ${styles.ring2}`} />
             <span className={`${styles.ring} ${styles.ring3}`} />

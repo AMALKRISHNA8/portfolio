@@ -70,11 +70,28 @@
   }
 }
 
+/* ===== Pointer parallax ===== */
+.radarParallax {
+  translate: calc(var(--px, 0) * 16px) calc(var(--py, 0) * 12px);
+  transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.parallaxChip {
+  translate: calc(var(--px, 0) * -28px) calc(var(--py, 0) * -20px);
+  transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aurora,
   .headlineAccent,
   .headlineOutline {
     animation: none;
+  }
+
+  .radarParallax,
+  .parallaxChip {
+    translate: none;
+    transition: none;
   }
 
   .aurora {
