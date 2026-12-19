@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, PointerEvent } from 'react';
 import styles from './HeroSection.module.css';
+import fx from './HeroEffects.module.css';
 import Magnetic from './Magnetic';
 import { onIntroFinished } from '@/lib/introState';
 
@@ -69,6 +70,7 @@ export default function HeroSection() {
       ref={heroRef}
       onPointerMove={handlePointerMove}
     >
+      <div className={fx.aurora} aria-hidden="true" />
       <div className={styles.mouseGlow} aria-hidden="true" />
       <div className={styles.scanline} aria-hidden="true" />
 
@@ -102,8 +104,8 @@ export default function HeroSection() {
           </p>
 
           <h1 className={styles.headline}>
-            Building <span className={styles.headlineAccent}>Secure</span>{' '}
-            <span className={styles.headlineOutline}>Digital</span>
+            Building <span className={`${styles.headlineAccent} ${fx.headlineAccent}`}>Secure</span>{' '}
+            <span className={`${styles.headlineOutline} ${fx.headlineOutline}`}>Digital</span>
             <br />
             Experiences.
           </h1>
