@@ -229,6 +229,13 @@ export default function HeroSection() {
         </div>
       </div>
 
+      <a href="#about" className={fx.scrollCue} aria-label="Scroll to the about section">
+        <span className={fx.scrollMouse} aria-hidden="true">
+          <span className={fx.scrollWheel} />
+        </span>
+        <span>Scroll to explore</span>
+      </a>
+
       <div className={styles.marquee} aria-hidden="true">
         <div className={styles.marqueeTrack}>
           {[...TICKER, ...TICKER].map((word, i) => (
