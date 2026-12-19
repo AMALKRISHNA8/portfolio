@@ -81,7 +81,79 @@
   transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ===== Radar orbit and core pulse ===== */
+.orbit {
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 229, 255, 0.18);
+  animation: orbitSpin 22s linear infinite;
+  pointer-events: none;
+}
+
+.orbitNode {
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #00e5ff;
+  box-shadow: 0 0 12px #00e5ff, 0 0 26px rgba(0, 229, 255, 0.5);
+}
+
+.orbitNode1 {
+  top: -5px;
+}
+
+.orbitNode2 {
+  bottom: -5px;
+  background: #a78bfa;
+  box-shadow: 0 0 12px #a78bfa, 0 0 26px rgba(167, 139, 250, 0.5);
+}
+
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.corePulse {
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  pointer-events: none;
+  animation: corePulse 3.6s ease-out infinite;
+}
+
+.corePulseLate {
+  animation-delay: 1.8s;
+}
+
+@keyframes corePulse {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.75;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .orbit {
+    animation: none;
+  }
+
+  .corePulse {
+    display: none;
+  }
+
   .aurora,
   .headlineAccent,
   .headlineOutline {

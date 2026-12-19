@@ -187,6 +187,12 @@ export default function HeroSection() {
                 }}
               />
             ))}
+            <span className={fx.corePulse} />
+            <span className={`${fx.corePulse} ${fx.corePulseLate}`} />
+            <div className={fx.orbit}>
+              <span className={`${fx.orbitNode} ${fx.orbitNode1}`} />
+              <span className={`${fx.orbitNode} ${fx.orbitNode2}`} />
+            </div>
             <div className={styles.core}>
               <svg
                 viewBox="0 0 120 120"
