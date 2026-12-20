@@ -3,10 +3,13 @@
 import { useState, useEffect } from 'react';
 import styles from './Navbar.module.css';
 
+const SECTION_IDS = ['about', 'skills', 'projects', 'experience', 'contact'];
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,6 +20,23 @@ export default function Navbar() {
       if (docHeight > 0) {
         setScrollProgress((scrollTop / docHeight) * 100);
       }
+
+      let current = '';
+      const marker = scrollTop + 140;
+      for (const id of SECTION_IDS) {
+        const section = document.getElementById(id);
+        if (!section) continue;
+        const top = section.getBoundingClientRect().top + scrollTop;
+        if (top <= marker) current = id;
+      }
+      if (
+        scrollTop > 0 &&
+        window.innerHeight + scrollTop >=
+          document.documentElement.scrollHeight - 4
+      ) {
+        current = 'contact';
+      }
+      setActiveSection(current);
     };
 
     handleScroll();
@@ -47,31 +67,64 @@ export default function Navbar() {
             className={`${styles.navLinks} ${isOpen ? styles.navLinksOpen : ''}`}
           >
             <li>
-              <a href="#about" className={styles.navLink} onClick={closeMenu}>
+              <a
+                href="#about"
+                className={`${styles.navLink} ${
+                  activeSection === 'about' ? styles.navLinkActive : ''
+                }`}
+                aria-current={activeSection === 'about' ? 'location' : undefined}
+                onClick={closeMenu}
+              >
                 About
               </a>
             </li>
             <li>
-              <a href="#skills" className={styles.navLink} onClick={closeMenu}>
+              <a
+                href="#skills"
+                className={`${styles.navLink} ${
+                  activeSection === 'skills' ? styles.navLinkActive : ''
+                }`}
+                aria-current={activeSection === 'skills' ? 'location' : undefined}
+                onClick={closeMenu}
+              >
                 Skills
               </a>
             </li>
             <li>
-              <a href="#projects" className={styles.navLink} onClick={closeMenu}>
+              <a
+                href="#projects"
+                className={`${styles.navLink} ${
+                  activeSection === 'projects' ? styles.navLinkActive : ''
+                }`}
+                aria-current={activeSection === 'projects' ? 'location' : undefined}
+                onClick={closeMenu}
+              >
                 Projects
               </a>
             </li>
             <li>
               <a
                 href="#experience"
-                className={styles.navLink}
+                className={`${styles.navLink} ${
+                  activeSection === 'experience' ? styles.navLinkActive : ''
+                }`}
+                aria-current={
+                  activeSection === 'experience' ? 'location' : undefined
+                }
                 onClick={closeMenu}
               >
                 Experience
               </a>
             </li>
             <li>
-              <a href="#contact" className={styles.navLink} onClick={closeMenu}>
+              <a
+                href="#contact"
+                className={`${styles.navLink} ${
+                  activeSection === 'contact' ? styles.navLinkActive : ''
+                }`}
+                aria-current={activeSection === 'contact' ? 'location' : undefined}
+                onClick={closeMenu}
+              >
                 Contact
               </a>
             </li>

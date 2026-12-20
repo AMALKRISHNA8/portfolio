@@ -119,6 +119,16 @@
   transform-origin: left;
 }
 
+.navLinkActive {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+}
+
+.navLinkActive::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
 .navActions {
   display: flex;
   align-items: center;
@@ -246,5 +256,11 @@
 
   .hamburger {
     display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink::after {
+    transition: none;
   }
 }
