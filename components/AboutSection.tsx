@@ -10,6 +10,13 @@ const FACTS = [
   { label: 'Status', value: 'Open to entry-level roles' },
 ];
 
+const FOCUS = [
+  { icon: 'fas fa-layer-group', label: 'Full-Stack Web' },
+  { icon: 'fab fa-python', label: 'Python Security Tools' },
+  { icon: 'fas fa-network-wired', label: 'Network Analysis' },
+  { icon: 'fas fa-fingerprint', label: 'Digital Forensics' },
+];
+
 export default function AboutSection() {
   return (
     <section id="about" className="section-padding">
@@ -53,6 +60,14 @@ export default function AboutSection() {
             <p className="institution-sub">
               Final-year B.Tech CSE (Cyber Security) student, SJCET Palai
             </p>
+
+            <div className="focus-chips">
+              {FOCUS.map((item) => (
+                <span className="focus-chip" key={item.label}>
+                  <i className={item.icon} aria-hidden="true" /> {item.label}
+                </span>
+              ))}
+            </div>
 
             <div className="bio-text">
               <p>
