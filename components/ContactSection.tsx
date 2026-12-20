@@ -99,7 +99,13 @@ export default function ContactSection() {
               </a>
             </div>
 
-            <button type="button" className="btn-outline-cream" onClick={copyEmail}>
+            <button
+              type="button"
+              className={`btn-outline-cream contact-copy-btn${
+                copied ? ' is-copied' : ''
+              }`}
+              onClick={copyEmail}
+            >
               <i className={copied ? 'fas fa-check' : 'fas fa-copy'} aria-hidden="true"></i>{' '}
               {copied ? 'Email copied' : 'Copy email address'}
             </button>
