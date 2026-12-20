@@ -36,9 +36,14 @@ export default function ProjectsSection() {
                 <div className={`project-icon-box ${project.iconClass}`}>
                   <i className={project.icon} aria-hidden="true"></i>
                 </div>
-                <span className={`proj-badge ${project.badgeClass}`}>
-                  {project.badge}
-                </span>
+                <div className="project-top-meta">
+                  <span className="proj-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className={`proj-badge ${project.badgeClass}`}>
+                    {project.badge}
+                  </span>
+                </div>
               </div>
               <h3 className="proj-title">{project.title}</h3>
               <p className="proj-desc">{project.description}</p>
