@@ -103,6 +103,7 @@ export default function SkillsSection() {
                   <i className={group.icon} aria-hidden="true"></i>
                 </div>
                 <h3>{group.title}</h3>
+                <span className="cat-count">{group.items.length}</span>
               </div>
               <div className="chips-container">
                 {group.items.map((item) => (
