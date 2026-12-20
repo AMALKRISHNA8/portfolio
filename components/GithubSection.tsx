@@ -77,14 +77,19 @@ export default function GithubSection() {
                     ></i>
                   </div>
                   <p className="github-repo-desc">{repo.desc}</p>
-                  <span className="github-repo-lang">
-                    <span
-                      className="github-lang-dot"
-                      style={{ background: LANG_COLOR[repo.lang] ?? '#00e5ff' }}
-                      aria-hidden="true"
-                    />
-                    {repo.lang}
-                  </span>
+                  <div className="github-repo-bottom">
+                    <span className="github-repo-lang">
+                      <span
+                        className="github-lang-dot"
+                        style={{ background: LANG_COLOR[repo.lang] ?? '#00e5ff' }}
+                        aria-hidden="true"
+                      />
+                      {repo.lang}
+                    </span>
+                    <span className="github-repo-open" aria-hidden="true">
+                      View repo <i className="fas fa-arrow-right" />
+                    </span>
+                  </div>
                 </a>
               ))}
             </div>
