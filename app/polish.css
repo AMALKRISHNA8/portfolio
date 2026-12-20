@@ -1,0 +1,339 @@
+/* Small visual polish for the lower sections and shared details.
+   Loaded after global.css and extra.css so existing rules stay in place. */
+
+/* ===== Section title underline ===== */
+.section-title {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 1rem;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 92px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00e5ff 28%,
+    #a78bfa 72%,
+    transparent
+  );
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+  transform: translateX(-50%) scaleX(0.8);
+  animation: titleLinePulse 4.5s ease-in-out infinite;
+}
+
+@keyframes titleLinePulse {
+  0%,
+  100% {
+    transform: translateX(-50%) scaleX(0.76);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* ===== About focus chips and fact cards ===== */
+.focus-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0 0 1.35rem;
+}
+
+.focus-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  background: rgba(0, 229, 255, 0.05);
+  color: #dbeafe;
+  font-family: monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: border-color 0.25s ease, background 0.25s ease,
+    color 0.25s ease, transform 0.25s ease;
+}
+
+.focus-chip i {
+  color: #00e5ff;
+  font-size: 0.68rem;
+}
+
+.focus-chip:hover {
+  border-color: rgba(0, 229, 255, 0.55);
+  background: rgba(0, 229, 255, 0.1);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.stat-box {
+  transition: border-color 0.3s ease, background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.stat-box:hover {
+  border-color: rgba(0, 229, 255, 0.4);
+  background: rgba(0, 229, 255, 0.04);
+  transform: translateY(-2px);
+}
+
+.sb-label {
+  transition: color 0.3s ease;
+}
+
+.stat-box:hover .sb-label {
+  color: #00e5ff;
+}
+
+.interest-item {
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.interest-item:hover {
+  border-color: rgba(0, 229, 255, 0.32);
+  background: rgba(0, 229, 255, 0.035);
+}
+
+/* ===== Skill group count ===== */
+.cat-count {
+  margin-left: auto;
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  background: rgba(0, 229, 255, 0.07);
+  color: #00e5ff;
+  font-family: monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+/* ===== Project cards ===== */
+.project-top-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.proj-index {
+  font-family: monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: #787672;
+  transition: color 0.3s ease;
+}
+
+.project-tilt:hover .proj-index {
+  color: #00e5ff;
+}
+
+.proj-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ===== GitHub repo cards ===== */
+.github-repo-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.github-repo-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #00e5ff, #a78bfa);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
+}
+
+.github-repo-card:hover::before {
+  transform: scaleY(1);
+}
+
+.github-repo-name {
+  transition: color 0.25s ease;
+}
+
+.github-repo-card:hover .github-repo-name {
+  color: #00e5ff;
+}
+
+.github-repo-top .fa-arrow-up-right-from-square {
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.github-repo-card:hover .fa-arrow-up-right-from-square {
+  transform: translate(2px, -2px);
+}
+
+.github-repo-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.github-repo-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #787672;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.github-repo-card:hover .github-repo-open {
+  color: #00e5ff;
+  transform: translateX(3px);
+}
+
+/* ===== Contact cards ===== */
+.c-icon {
+  border: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease,
+    background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.c-link-box:hover .c-icon {
+  color: #00e5ff;
+  border-color: rgba(0, 229, 255, 0.4);
+  background: rgba(0, 229, 255, 0.08);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+.contact-copy-btn {
+  transition: border-color 0.25s ease, background 0.25s ease,
+    color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-copy-btn:hover {
+  transform: translateY(-2px);
+}
+
+.contact-copy-btn.is-copied,
+.contact-copy-btn.is-copied:hover {
+  border-color: rgba(0, 229, 255, 0.6);
+  background: rgba(0, 229, 255, 0.1);
+  color: #7df3ff;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.18);
+}
+
+/* ===== Footer ===== */
+.satellite-wrapper {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+}
+
+.satellite-svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+  transform-origin: 50% 50%;
+  animation: satelliteSpin 24s linear infinite;
+}
+
+@keyframes satelliteSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.footer-social-links a {
+  transition: color 0.2s ease, border-color 0.2s ease,
+    background 0.2s ease, transform 0.2s ease;
+}
+
+.footer-social-links a:hover {
+  background: rgba(0, 229, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+.orbit-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.25s ease, background 0.25s ease,
+    color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.orbit-top-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 229, 255, 0.15);
+}
+
+.orbit-top-btn i {
+  transition: transform 0.25s ease;
+}
+
+.orbit-top-btn:hover i {
+  transform: translateY(-2px);
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .section-title::after,
+  .satellite-svg {
+    animation: none;
+  }
+
+  .focus-chip,
+  .stat-box,
+  .sb-label,
+  .interest-item,
+  .proj-index,
+  .github-repo-card::before,
+  .github-repo-top .fa-arrow-up-right-from-square,
+  .github-repo-name,
+  .github-repo-open,
+  .c-icon,
+  .contact-copy-btn,
+  .footer-social-links a,
+  .orbit-top-btn,
+  .orbit-top-btn i {
+    transition: none;
+  }
+
+  .focus-chip:hover,
+  .stat-box:hover,
+  .c-link-box:hover .c-icon,
+  .contact-copy-btn:hover,
+  .footer-social-links a:hover,
+  .orbit-top-btn:hover,
+  .orbit-top-btn:hover i {
+    transform: none;
+  }
+
+  .github-repo-card:hover .fa-arrow-up-right-from-square,
+  .github-repo-card:hover .github-repo-open {
+    transform: none;
+  }
+}

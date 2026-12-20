@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Bebas_Neue, Inter } from 'next/font/google';
 import './globals.css';
 import './extra.css';
+import './polish.css';
 
 const bebasNeue = Bebas_Neue({
   subsets: ['latin'],
