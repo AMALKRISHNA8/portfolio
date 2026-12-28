@@ -192,7 +192,9 @@ export default function HeroSection() {
         </div>
 
         <div className={styles.visualStage} aria-hidden="true">
-          <div className={`${styles.radar} ${fx.radarParallax}`}>
+          <div className={stage.radarWrap}>
+            <span className={stage.radarHalo} />
+            <div className={`${styles.radar} ${fx.radarParallax}`}>
             <span className={`${styles.ring} ${styles.ring1}`} />
             <span className={`${styles.ring} ${styles.ring2}`} />
             <span className={`${styles.ring} ${styles.ring3}`} />
@@ -242,6 +244,7 @@ export default function HeroSection() {
             <span className={`${styles.corner} ${styles.cornerTR}`} />
             <span className={`${styles.corner} ${styles.cornerBL}`} />
             <span className={`${styles.corner} ${styles.cornerBR}`} />
+            </div>
           </div>
           <div className={styles.radarLabels}>
             <span>scan // 43 MHz</span>
