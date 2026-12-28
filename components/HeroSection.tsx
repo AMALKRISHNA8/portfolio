@@ -121,7 +121,7 @@ export default function HeroSection() {
       <div className={`${styles.container} ${isVisible ? `${styles.visible} ${stage.visible}` : ''}`}>
         <div className={styles.content}>
           <div className={styles.metaRow}>
-            <span className={styles.statusPill}>
+            <span className={`${styles.statusPill} ${stage.statusPillFx}`}>
               <span className={styles.statusDot} aria-hidden="true" />
               Open to Entry-Level Roles · Graduating 2027
             </span>
@@ -153,8 +153,12 @@ export default function HeroSection() {
 
           <div className={styles.actions}>
             <Magnetic>
-              <a href="#projects" className={styles.primaryBtn}>
-                Explore My Work <i className="fas fa-arrow-right" aria-hidden="true" />
+              <a
+                href="#projects"
+                className={`${styles.primaryBtn} ${stage.primaryFx} ${stage.focusRing}`}
+              >
+                Explore My Work{' '}
+                <i className={`fas fa-arrow-right ${stage.btnArrow}`} aria-hidden="true" />
               </a>
             </Magnetic>
             <Magnetic strength={7}>
@@ -162,7 +166,7 @@ export default function HeroSection() {
                 href="https://github.com/AMALKRISHNA8/Resume"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.secondaryBtn}
+                className={`${styles.secondaryBtn} ${stage.focusRing}`}
               >
                 <i className="fas fa-file-lines" aria-hidden="true" /> View Resume
                 Source
@@ -175,7 +179,7 @@ export default function HeroSection() {
               href="https://github.com/AMALKRISHNA8"
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.socialLink}
+              className={`${styles.socialLink} ${stage.focusRing}`}
             >
               <i className="fab fa-github" aria-hidden="true" /> GitHub
             </a>
@@ -184,7 +188,7 @@ export default function HeroSection() {
               href="https://linkedin.com/in/amal-krishna-a-k"
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.socialLink}
+              className={`${styles.socialLink} ${stage.focusRing}`}
             >
               <i className="fab fa-linkedin-in" aria-hidden="true" /> LinkedIn
             </a>
@@ -255,7 +259,11 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <a href="#about" className={fx.scrollCue} aria-label="Scroll to the about section">
+      <a
+        href="#about"
+        className={`${fx.scrollCue} ${stage.focusRing}`}
+        aria-label="Scroll to the about section"
+      >
         <span className={fx.scrollMouse} aria-hidden="true">
           <span className={fx.scrollWheel} />
         </span>
