@@ -118,7 +118,7 @@ export default function HeroSection() {
         ))}
       </div>
 
-      <div className={`${styles.container} ${isVisible ? styles.visible : ''}`}>
+      <div className={`${styles.container} ${isVisible ? `${styles.visible} ${stage.visible}` : ''}`}>
         <div className={styles.content}>
           <div className={styles.metaRow}>
             <span className={styles.statusPill}>
@@ -136,10 +136,12 @@ export default function HeroSection() {
           </p>
 
           <h1 className={styles.headline}>
-            Building <span className={`${styles.headlineAccent} ${fx.headlineAccent}`}>Secure</span>{' '}
-            <span className={`${styles.headlineOutline} ${fx.headlineOutline}`}>Digital</span>
+            <span className={`${stage.headlineLine} ${stage.headlineLineOne}`}>
+              Building <span className={`${styles.headlineAccent} ${fx.headlineAccent}`}>Secure</span>{' '}
+              <span className={`${styles.headlineOutline} ${fx.headlineOutline}`}>Digital</span>
+            </span>
             <br />
-            Experiences.
+            <span className={`${stage.headlineLine} ${stage.headlineLineTwo}`}>Experiences.</span>
           </h1>
 
           <p className={styles.description}>

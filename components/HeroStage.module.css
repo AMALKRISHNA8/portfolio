@@ -22,6 +22,33 @@
   }
 }
 
+/* ===== Headline line reveal ===== */
+.headlineLine {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.55em) rotate(1.5deg);
+  transform-origin: left bottom;
+}
+
+.visible .headlineLine {
+  animation: lineRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.visible .headlineLineOne {
+  animation-delay: 0.28s;
+}
+
+.visible .headlineLineTwo {
+  animation-delay: 0.42s;
+}
+
+@keyframes lineRise {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
 /* ===== Drifting light particles ===== */
 .particles {
   position: absolute;
@@ -60,8 +87,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .gridDrift,
-  .particle {
+  .particle,
+  .headlineLine {
     animation: none;
+  }
+
+  .headlineLine {
+    opacity: 1;
+    transform: none;
   }
 
   .particle {
