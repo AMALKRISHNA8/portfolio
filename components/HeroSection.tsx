@@ -133,6 +133,7 @@ export default function HeroSection() {
 
           <p className={styles.nameEyebrow}>
             Amal Krishna A.K — Cyber Security &amp; Software Developer
+            <span className={stage.caret} aria-hidden="true" />
           </p>
 
           <h1 className={styles.headline}>
