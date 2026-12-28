@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, PointerEvent } from 'react';
 import styles from './HeroSection.module.css';
 import fx from './HeroEffects.module.css';
+import stage from './HeroStage.module.css';
 import Magnetic from './Magnetic';
 import { onIntroFinished } from '@/lib/introState';
 
@@ -29,6 +30,15 @@ const FLOATERS = [
   { label: 'Python', icon: 'fab fa-python', left: '84%', top: '70%', delay: '1.6s' },
   { label: 'Wireshark', icon: 'fas fa-wave-square', left: '4%', top: '66%', delay: '2.8s' },
   { label: 'FastAPI', icon: 'fas fa-bolt', left: '88%', top: '30%', delay: '0.9s' },
+];
+
+const PARTICLES = [
+  { left: '12%', top: '22%', delay: '0s' },
+  { left: '28%', top: '68%', delay: '2.2s', violet: true },
+  { left: '46%', top: '14%', delay: '4.1s' },
+  { left: '62%', top: '82%', delay: '1.2s', violet: true },
+  { left: '78%', top: '18%', delay: '3.3s' },
+  { left: '91%', top: '54%', delay: '5.4s' },
 ];
 
 export default function HeroSection() {
@@ -83,6 +93,16 @@ export default function HeroSection() {
       onPointerLeave={handlePointerLeave}
     >
       <div className={fx.aurora} aria-hidden="true" />
+      <div className={stage.gridDrift} aria-hidden="true" />
+      <div className={stage.particles} aria-hidden="true">
+        {PARTICLES.map((p) => (
+          <span
+            key={`${p.left}-${p.top}`}
+            className={`${stage.particle} ${p.violet ? stage.particleViolet : ''}`}
+            style={{ left: p.left, top: p.top, animationDelay: p.delay }}
+          />
+        ))}
+      </div>
       <div className={styles.mouseGlow} aria-hidden="true" />
       <div className={styles.scanline} aria-hidden="true" />
 
