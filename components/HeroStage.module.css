@@ -158,6 +158,31 @@
   transform: translateX(4px);
 }
 
+/* ===== Small screens ===== */
+@media (max-width: 540px) {
+  .radarWrap {
+    max-width: 210px;
+  }
+
+  .radarHalo {
+    inset: -10px;
+  }
+
+  .particle:nth-child(even) {
+    display: none;
+  }
+
+  .gridDrift {
+    background-size: 44px 44px;
+    animation-duration: 24s;
+  }
+
+  .caret {
+    width: 6px;
+    margin-left: 4px;
+  }
+}
+
 /* ===== Drifting light particles ===== */
 .particles {
   position: absolute;
