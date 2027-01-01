@@ -297,6 +297,29 @@
     width: 6px;
     margin-left: 4px;
   }
+
+  .headlineType {
+    font-size: clamp(1.95rem, 8.7vw, 3.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .headlineSerif {
+    font-size: 1.1em;
+  }
+
+  .headlineRule {
+    width: min(240px, 72%);
+    margin-top: 14px;
+  }
+}
+
+/* ===== Very narrow screens ===== */
+@media (max-width: 360px) {
+  .headlineType {
+    font-size: clamp(1.7rem, 8.4vw, 2rem);
+    letter-spacing: -0.03em;
+  }
 }
 
 /* ===== Drifting light particles ===== */
