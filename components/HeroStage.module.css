@@ -22,34 +22,150 @@
   }
 }
 
-/* ===== Headline line reveal ===== */
+/* ===== Headline typography: Syne display face ===== */
+.headlineType {
+  font-family: var(--font-syne), var(--font-inter), sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 4.7vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
+
 .headlineLine {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(0.55em) rotate(1.5deg);
-  transform-origin: left bottom;
 }
 
-.visible .headlineLine {
-  animation: lineRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.headlineSerif {
+  font-family: var(--font-instrument), Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.14em;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  padding-right: 0.08em;
+  color: #ece3ce;
+  background: linear-gradient(
+    100deg,
+    #ece3ce 0%,
+    #f6e2b3 26%,
+    #ffffff 46%,
+    #d8bf85 66%,
+    #ece3ce 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: serifSheen 7s linear infinite;
 }
 
-.visible .headlineLineOne {
-  animation-delay: 0.28s;
-}
-
-.visible .headlineLineTwo {
-  animation-delay: 0.42s;
-}
-
-@keyframes lineRise {
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(0deg);
+@keyframes serifSheen {
+  0% {
+    background-position: 220% 50%;
+  }
+  100% {
+    background-position: -40% 50%;
   }
 }
 
-/* ===== Eyebrow caret ===== */
+.headlineEnd {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #eceef2 38%,
+    #9aa7b8 72%,
+    #f4f4f6 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== Headline word reveal ===== */
+.word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(0.35em) scale(0.96);
+  transform-origin: left bottom;
+  will-change: transform, opacity, filter;
+}
+
+.visible .word {
+  animation: wordIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.visible .word1 {
+  animation-delay: 0.34s;
+}
+
+.visible .word2 {
+  animation-delay: 0.43s;
+}
+
+.visible .word3 {
+  animation-delay: 0.52s;
+}
+
+.visible .word4 {
+  animation-delay: 0.64s;
+}
+
+@keyframes wordIn {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== Headline rule ===== */
+.headlineRule {
+  display: block;
+  width: min(340px, 78%);
+  height: 2px;
+  margin-top: 18px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    #00e5ff 0%,
+    #a78bfa 52%,
+    rgba(167, 139, 250, 0) 100%
+  );
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.visible .headlineRule {
+  animation: ruleGrow 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.92s forwards;
+}
+
+@keyframes ruleGrow {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* ===== Eyebrow role line and caret ===== */
+.rolePrefix {
+  color: rgba(0, 229, 255, 0.55);
+}
+
+.roleText {
+  color: #8bf3ff;
+  text-shadow: 0 0 16px rgba(0, 229, 255, 0.45);
+}
+
 .caret {
   display: inline-block;
   width: 8px;
@@ -228,17 +344,17 @@
     animation: none;
   }
 
-  .headlineLine {
-    opacity: 1;
-    transform: none;
+  .radarHalo {
+    opacity: 0.75;
   }
 
   .caret {
     opacity: 0.7;
   }
 
-  .radarHalo {
-    opacity: 0.75;
+  .headlineLine {
+    opacity: 1;
+    transform: none;
   }
 
   .particle {
