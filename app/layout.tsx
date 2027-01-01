@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Bebas_Neue, Inter } from 'next/font/google';
+import { Bebas_Neue, Inter, Instrument_Serif, Syne } from 'next/font/google';
 import './globals.css';
 import './extra.css';
 import './polish.css';
@@ -14,6 +14,19 @@ const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
   weight: ['300', '400', '500', '600', '700', '800'],
+});
+
+const syne = Syne({
+  subsets: ['latin'],
+  variable: '--font-syne',
+  weight: ['700', '800'],
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  variable: '--font-instrument',
+  weight: '400',
+  style: 'italic',
 });
 
 const SITE_URL = 'https://amalkrishnaak.vercel.app';
@@ -100,7 +113,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="dark" className={`${bebasNeue.variable} ${inter.variable}`}>
+    <html lang="en" data-theme="dark" className={`${bebasNeue.variable} ${inter.variable} ${syne.variable} ${instrumentSerif.variable}`}>
       <head>
         <link
           rel="stylesheet"
