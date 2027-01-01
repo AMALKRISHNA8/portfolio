@@ -26,7 +26,7 @@ const BLIPS = [
 ];
 
 const FLOATERS = [
-  { label: 'Nmap', icon: 'fas fa-network-wired', left: '6%', top: '26%', delay: '0s' },
+  { label: 'Nmap', icon: 'fas fa-network-wired', left: '6%', top: '9%', delay: '0s' },
   { label: 'Python', icon: 'fab fa-python', left: '84%', top: '70%', delay: '1.6s' },
   { label: 'Wireshark', icon: 'fas fa-wave-square', left: '4%', top: '66%', delay: '2.8s' },
   { label: 'FastAPI', icon: 'fas fa-bolt', left: '88%', top: '30%', delay: '0.9s' },
@@ -41,8 +41,19 @@ const PARTICLES = [
   { left: '91%', top: '54%', delay: '5.4s' },
 ];
 
+const ROLES = [
+  'Cyber Security',
+  'Software Developer',
+  'Full-Stack Web Apps',
+  'Python Security Tools',
+];
+
 export default function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [typed, setTyped] = useState(ROLES[0].length);
+  const [deleting, setDeleting] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -64,6 +75,38 @@ export default function HeroSection() {
       window.clearTimeout(fallback);
     };
   }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const apply = () => setReducedMotion(mq.matches);
+    apply();
+    mq.addEventListener('change', apply);
+    return () => mq.removeEventListener('change', apply);
+  }, []);
+
+  /* Typewriter for the role line in the eyebrow. Starts once the hero shows. */
+  useEffect(() => {
+    if (!isVisible || reducedMotion) return;
+    const current = ROLES[roleIndex];
+    let timer: number;
+
+    if (!deleting) {
+      if (typed < current.length) {
+        timer = window.setTimeout(() => setTyped((n) => n + 1), 65);
+      } else {
+        timer = window.setTimeout(() => setDeleting(true), 1800);
+      }
+    } else if (typed > 0) {
+      timer = window.setTimeout(() => setTyped((n) => n - 1), 32);
+    } else {
+      timer = window.setTimeout(() => {
+        setRoleIndex((i) => (i + 1) % ROLES.length);
+        setDeleting(false);
+      }, 220);
+    }
+
+    return () => window.clearTimeout(timer);
+  }, [isVisible, reducedMotion, roleIndex, typed, deleting]);
 
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
     const el = heroRef.current;
@@ -131,18 +174,38 @@ export default function HeroSection() {
             </span>
           </div>
 
-          <p className={styles.nameEyebrow}>
-            Amal Krishna A.K — Cyber Security &amp; Software Developer
+          <p
+            className={styles.nameEyebrow}
+            aria-label="Amal Krishna A.K — Cyber Security & Software Developer"
+          >
+            <span className={stage.rolePrefix} aria-hidden="true">
+              Amal Krishna A.K —{' '}
+            </span>
+            <span className={stage.roleText} aria-hidden="true">
+              {reducedMotion
+                ? 'Cyber Security & Software Developer'
+                : ROLES[roleIndex].slice(0, typed)}
+            </span>
             <span className={stage.caret} aria-hidden="true" />
           </p>
 
-          <h1 className={styles.headline}>
-            <span className={`${stage.headlineLine} ${stage.headlineLineOne}`}>
-              Building <span className={`${styles.headlineAccent} ${fx.headlineAccent}`}>Secure</span>{' '}
-              <span className={`${styles.headlineOutline} ${fx.headlineOutline}`}>Digital</span>
+          <h1 className={`${styles.headline} ${stage.headlineType}`}>
+            <span className={stage.headlineLine}>
+              <span className={`${stage.word} ${stage.word1}`}>Building</span>{' '}
+              <span className={`${stage.word} ${stage.word2}`}>
+                <span className={`${styles.headlineAccent} ${fx.headlineAccent}`}>Secure</span>
+              </span>{' '}
+              <span className={`${stage.word} ${stage.word3}`}>
+                <span className={stage.headlineSerif}>Digital</span>
+              </span>
             </span>
             <br />
-            <span className={`${stage.headlineLine} ${stage.headlineLineTwo}`}>Experiences.</span>
+            <span className={stage.headlineLine}>
+              <span className={`${stage.word} ${stage.word4}`}>
+                <span className={stage.headlineEnd}>Experiences.</span>
+              </span>
+            </span>
+            <span className={stage.headlineRule} aria-hidden="true" />
           </h1>
 
           <p className={styles.description}>
