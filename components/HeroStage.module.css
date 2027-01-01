@@ -384,6 +384,24 @@
     opacity: 0.4;
   }
 
+  .headlineSerif {
+    animation: none;
+  }
+
+  .visible .word {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .headlineRule,
+  .visible .headlineRule {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
   .statusPillFx::after {
     animation: none;
     opacity: 0;
